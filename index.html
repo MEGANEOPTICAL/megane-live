@@ -37,8 +37,9 @@
   "geo": { "@type": "GeoCoordinates", "latitude": -37.9585, "longitude": 145.0484 },
   "openingHoursSpecification": [
     { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday"], "opens": "09:00", "closes": "17:30" },
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Thursday","Friday"], "opens": "09:00", "closes": "20:30" },
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday","Sunday"], "opens": "10:00", "closes": "17:00" }
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Thursday","Friday"], "opens": "09:00", "closes": "20:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "17:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "10:00", "closes": "17:00" }
   ],
   "sameAs": ["https://www.instagram.com/megane_optometry/"],
   "potentialAction": {
@@ -815,6 +816,17 @@
   .cd-total{display:flex;justify-content:space-between;font-family:var(--disp);font-size:14px;letter-spacing:.1em;margin-bottom:12px;}
   .plan-join{margin-top:6px;}
 
+  /* ---------- store photo grid: big shopfront left, three small right ---------- */
+  .store-grid{display:grid;grid-template-columns:2fr 1fr;gap:10px;align-items:stretch;}
+  .store-grid figure img{aspect-ratio:3/2;}
+  .store-mini{display:grid;grid-template-rows:repeat(3,1fr);gap:10px;}
+  .store-mini img{width:100%;height:100%;object-fit:cover;border:1px solid var(--line);display:block;}
+  @media(max-width:720px){
+    .store-grid{grid-template-columns:1fr;}
+    .store-mini{grid-template-rows:none;grid-template-columns:repeat(3,1fr);}
+    .store-mini img{aspect-ratio:4/3;}
+  }
+
   /* ---------- round-18 fixes ---------- */
   .news-row button:disabled{opacity:.35;cursor:not-allowed;}
   .care-list .jp{white-space:nowrap;flex-shrink:0;margin-left:14px;}
@@ -976,7 +988,7 @@
            alt="Handcrafted Japanese eyewear from Sabae, Fukui" loading="lazy">
     </figure>
     <div>
-      <p class="int-jp">一本一本、日本から。</p>
+      <p class="int-jp">日本から、オーストラリアへ。</p>
       <p class="int-en">Every pair, from Japan</p>
     </div>
   </div>
@@ -1058,15 +1070,16 @@
           <p>Westfield Southland, 1239 Nepean Hwy, Cheltenham VIC — every frame from the online collection on the shelf to try, fit and adjust in person.</p>
           <p style="margin-top:14px;"><a class="btn-text" href="https://www.google.com/maps/search/?api=1&query=MEGANE%20Westfield%20Southland%20Cheltenham" target="_blank" rel="noopener">Get directions <span aria-hidden="true">→</span></a></p>
           <div style="margin-top:18px;border:1px solid var(--line);">
-            <iframe title="MEGANE — Westfield Southland map" src="https://maps.google.com/maps?q=MEGANE%20optometrist%20Westfield%20Southland%20Cheltenham&output=embed" style="display:block;width:100%;height:280px;border:0;" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <iframe title="MEGANE — Westfield Southland map" src="https://maps.google.com/maps?q=MEGANE%20Optical%2C%20Westfield%20Southland%2C%201239%20Nepean%20Hwy%2C%20Cheltenham%20VIC&output=embed" style="display:block;width:100%;height:280px;border:0;" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
           </div>
         </div>
         <div class="visit-cell">
           <h3>Opening hours</h3>
           <ul class="hours">
             <li><span>Mon – Wed</span><span>9:00am – 5:30pm</span></li>
-            <li><span>Thu – Fri</span><span>9:00am – 8:30pm</span></li>
-            <li><span>Sat – Sun</span><span>10:00am – 5:00pm</span></li>
+            <li><span>Thu – Fri</span><span>9:00am – 8:00pm</span></li>
+            <li><span>Sat</span><span>9:00am – 5:00pm</span></li>
+            <li><span>Sun</span><span>10:00am – 5:00pm</span></li>
           </ul>
         </div>
       </div>
@@ -1435,7 +1448,7 @@
     <div class="pm-info" style="gap:14px;">
       <span class="brand">Contact</span>
       <h3>MEGANE Optical</h3>
-      <p class="pm-note" style="margin:0;">Westfield Southland, 1239 Nepean Hwy, Cheltenham VIC<br>Mon–Wed 9–5:30 · Thu–Fri 9–8:30 · Sat–Sun 10–5</p>
+      <p class="pm-note" style="margin:0;">Westfield Southland, 1239 Nepean Hwy, Cheltenham VIC<br>Mon–Wed 9–5:30 · Thu–Fri 9–8 · Sat 9–5 · Sun 10–5</p>
       <p class="pm-note" style="margin:0;font-size:15px;color:var(--ink);">enquiry@megane.com.au</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
         <button class="btn btn-solid" type="button" id="cm-copy">Copy email</button>
@@ -1786,11 +1799,13 @@ if(INSTAGRAM_URL){ ig.href=INSTAGRAM_URL; } else { ig.style.display='none'; }
 /* storefront photo slot */
 const sp=document.getElementById('store-photo');
 if(STORE_PHOTO){
-  sp.innerHTML=`<figure style="border:1px solid var(--line);margin:0;"><img src="${STORE_PHOTO}" alt="MEGANE Optical store at Westfield Southland, Cheltenham" style="width:100%;display:block;aspect-ratio:21/9;object-fit:cover;"></figure>
-  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px;">
-    <img src="/store-interior.jpg" alt="Japanese eyewear displays inside MEGANE Optical" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--line);display:block;">
-    <img src="/store-craft.jpg" alt="Handmade Kaneko Optical frames from Sabae, Japan" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--line);display:block;">
-    <img src="/store-equipment.jpg" alt="Comprehensive eye examination room with clinical equipment" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--line);display:block;">
+  sp.innerHTML=`<div class="store-grid">
+    <figure style="border:1px solid var(--line);margin:0;"><img src="${STORE_PHOTO}" alt="MEGANE Optical store at Westfield Southland, Cheltenham" style="width:100%;height:100%;display:block;object-fit:cover;"></figure>
+    <div class="store-mini">
+      <img src="/store-interior.jpg" alt="Japanese eyewear displays inside MEGANE Optical" loading="lazy">
+      <img src="/store-craft.jpg" alt="Handmade Kaneko Optical frames from Sabae, Japan" loading="lazy">
+      <img src="/store-equipment.jpg" alt="Comprehensive eye examination room with clinical equipment" loading="lazy">
+    </div>
   </div>`;
 }else{
   /* no shopfront photo yet — hide the whole section; it appears when STORE_PHOTO is filled in */
