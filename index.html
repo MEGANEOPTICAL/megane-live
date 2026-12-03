@@ -3,10 +3,51 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MEGANE — Japanese Eyewear · Australia</title>
+<title>MEGANE Optical — Japanese Eyewear & Eye Tests · Westfield Southland</title>
+<meta name="description" content="Book a comprehensive eye test at Westfield Southland, Cheltenham — 7 days a week. Use your health fund optical extras before they reset on 31 Dec. Japanese-made frames from Sabae, with HOYA, TOKAI &amp; Nikon lenses.">
+<link rel="canonical" href="https://www.megane.com.au/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MEGANE Optical">
+<meta property="og:title" content="MEGANE Optical — Japanese Eyewear &amp; Eye Tests · Westfield Southland">
+<meta property="og:description" content="Book a comprehensive eye test at Westfield Southland — 7 days a week. Use your health fund extras before they reset on 31 Dec.">
+<meta property="og:url" content="https://www.megane.com.au/">
+<meta property="og:image" content="https://www.megane.com.au/store-front.jpg">
+<meta property="og:locale" content="en_AU">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F7F3EB">
 <link rel="icon" type="image/png" href="https://static.wixstatic.com/media/533739_a82e4bb708014039995f2a60245d9457~mv2.png/v1/fill/w_64,h_64,al_c,q_90/favicon.png">
 <link rel="apple-touch-icon" href="https://static.wixstatic.com/media/533739_a82e4bb708014039995f2a60245d9457~mv2.png/v1/fill/w_180,h_180,al_c,q_90/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Optician",
+  "name": "MEGANE Optical",
+  "url": "https://www.megane.com.au/",
+  "image": "https://www.megane.com.au/store-front.jpg",
+  "email": "enquiry@megane.com.au",
+  "priceRange": "$$",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Westfield Southland, 1239 Nepean Hwy",
+    "addressLocality": "Cheltenham",
+    "addressRegion": "VIC",
+    "postalCode": "3192",
+    "addressCountry": "AU"
+  },
+  "geo": { "@type": "GeoCoordinates", "latitude": -37.9585, "longitude": 145.0484 },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday"], "opens": "09:00", "closes": "17:30" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Thursday","Friday"], "opens": "09:00", "closes": "20:30" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday","Sunday"], "opens": "10:00", "closes": "17:00" }
+  ],
+  "sameAs": ["https://www.instagram.com/megane_optometry/"],
+  "potentialAction": {
+    "@type": "ReserveAction",
+    "name": "Book an eye test",
+    "target": "https://app.ooptify.com/bookings?locationId=b9f726b2-f9c2-4943-9e5f-b4d93f5cbb07"
+  }
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Zen+Kaku+Gothic+New:wght@300;400;500&family=Shippori+Mincho:wght@500;600&display=swap" rel="stylesheet">
@@ -851,7 +892,10 @@
 </head>
 <body>
 
-<div class="notice"><b>Opening September 2026</b> <span>·</span> Melbourne <span>·</span> Bookings now open</div>
+<!-- SEASONAL banner — in January swap back to:
+<div class="notice" data-nav="booking" style="cursor:pointer;"><b>Now open</b> <span>·</span> Westfield Southland <span>·</span> <u style="text-underline-offset:3px;">Book your eye test — 7 days a week</u></div>
+-->
+<div class="notice" data-nav="booking" style="cursor:pointer;"><b>Health fund extras expire 31 Dec</b> <span>·</span> <u style="text-underline-offset:3px;">Use yours — book an eye test</u></div>
 
 <header>
   <div class="wrap nav">
@@ -862,7 +906,7 @@
       <a data-nav="brands">Brands</a>
       <a data-nav="lenses">Lenses</a>
       <a data-nav="about">About</a>
-      <a data-nav="member">Membership</a>
+      <a data-nav="member" hidden>Membership</a>
       <a class="nav-cta" data-nav="booking">Book an eye test</a>
     </nav>
     <button class="cart-btn" id="cart-btn" type="button" aria-label="Shopping cart" hidden>
@@ -877,7 +921,7 @@
     <a data-nav="brands">Brands</a>
     <a data-nav="lenses">Lenses</a>
     <a data-nav="about">About</a>
-    <a data-nav="member">Membership</a>
+    <a data-nav="member" hidden>Membership</a>
     <a data-nav="booking">Book an eye test</a>
     <span class="m-foot">MEGANE · Australia · 日本製</span>
   </nav>
@@ -897,15 +941,15 @@
         fitted and cared for here in Australia. Every pair chosen by us, in person.
       </p>
       <div class="hero-ctas">
-        <a class="btn btn-solid" data-nav="shop">Explore the collection</a>
-        <a class="btn-text" data-nav="booking">Book an eye test <span aria-hidden="true">→</span></a>
+        <a class="btn btn-solid" data-nav="booking">Book an eye test</a>
+        <a class="btn" data-nav="shop">Explore the collection</a>
       </div>
       <div class="hero-rail" aria-hidden="true">機械に頼らず、手で完璧を追う。日本の職人魂。</div>
     </div>
     <div class="hero-right">
       <img src="https://static.wixstatic.com/media/533739_d5860f805a9a433e8c29905043016c49~mv2.jpg/v1/fit/w_1900,h_1200,q_85/533739_d5860f805a9a433e8c29905043016c49~mv2.jpg"
            onerror="this.onerror=null;this.src='https://static.wixstatic.com/media/533739_d5860f805a9a433e8c29905043016c49~mv2.jpg'"
-           alt="MEGANE — Japanese eyewear">
+           alt="Japanese-made glasses at MEGANE Optical, Westfield Southland Melbourne">
     </div>
   </div>
 
@@ -929,7 +973,7 @@
     <figure class="int-img">
       <img src="https://static.wixstatic.com/media/533739_bdb42811be2f43dca697238b0eed0318~mv2.jpg/v1/fit/w_1200,h_900,q_88/533739_bdb42811be2f43dca697238b0eed0318~mv2.jpg"
            onerror="this.onerror=null;this.src='https://static.wixstatic.com/media/533739_bdb42811be2f43dca697238b0eed0318~mv2.jpg'"
-           alt="MEGANE — Japanese eyewear" loading="lazy">
+           alt="Handcrafted Japanese eyewear from Sabae, Fukui" loading="lazy">
     </figure>
     <div>
       <p class="int-jp">一本一本、日本から。</p>
@@ -946,7 +990,7 @@
         </div>
         <div class="usp-item">
           <svg viewBox="0 0 24 24" stroke-width="1.5" fill="none"><circle cx="7.5" cy="13" r="4"/><circle cx="16.5" cy="13" r="4"/><path d="M11.5 12.5c.3-.4 .7-.4 1 0M3.5 13l-1.5-.8M20.5 13l1.5-.8"/></svg>
-          <span>HOYA &amp; TOKAI lenses</span>
+          <span>HOYA · TOKAI · Nikon lenses</span>
         </div>
         <div class="usp-item">
           <svg viewBox="0 0 24 24" stroke-width="1.5" fill="none"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg>
@@ -1062,15 +1106,15 @@
         <p class="eyebrow">Eyecare</p>
         <h2 class="section-title">Eye tests, done properly.</h2>
         <p>
-          Across Australia, eye tests keep getting shorter. Industry surveys now put
-          the median consultation at 30 minutes and falling, with optometrists
-          increasingly measured on sales conversion instead of care.
+          Across Australia, eye tests are increasingly rushed, with optometrists
+          measured on sales conversion instead of the person in the chair.
         </p>
         <p style="margin-top:16px;">
-          MEGANE is independent, so we answer to nobody's sales dashboard. Our
-          optometrist carries no conversion targets, consultations run 45 minutes as
-          standard, and recalls follow clinical need — nothing else. The only KPI in
-          the room is your eyesight.
+          MEGANE is an independent optometry practice in Cheltenham, so we answer to
+          nobody's sales dashboard. Our
+          optometrist carries no conversion targets, consultations run 30 minutes as
+          standard — longer whenever your eyes need it — and recalls follow clinical
+          need, nothing else. The only KPI in the room is your eyesight.
         </p>
         <p style="margin-top:16px;">
           Care here is tailored, not templated. We test around how you actually use
@@ -1081,19 +1125,22 @@
           isn't — and we'll tell you either way.
         </p>
         <p style="margin-top:16px;">
-          Members receive annual comprehensive testing, priority appointments and
-          preferred pricing on lenses and frames.
+          Health fund optical extras are welcome — claim towards your eye test and
+          glasses in store, with all major Australian funds. Most extras reset on
+          31 December: if this year's optical allowance is still sitting there,
+          now is the time to use it.
         </p>
         <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:32px;">
-          <a class="btn" data-nav="booking">Book an eye test</a>
-          <a class="btn" data-nav="member">View membership</a>
+          <a class="btn btn-solid" data-nav="booking">Book an eye test</a>
+          <a class="btn" data-nav="member" hidden>View membership</a>
         </div>
       </div>
       <ul class="care-list reveal">
-        <li><span>45-minute consultations, as standard</span><span class="jp">検査</span></li>
+        <li><span>30-minute consultations, as standard</span><span class="jp">検査</span></li>
+        <li><span>Health fund optical extras welcome</span><span class="jp">保険</span></li>
         <li><span>No sales targets on our optometrist</span><span class="jp">誠実</span></li>
         <li><span>Recalls on clinical need, never quotas</span><span class="jp">良心</span></li>
-        <li><span>Retinal imaging &amp; OCT · lifetime servicing</span><span class="jp">画像</span></li>
+        <li><span>Retinal imaging &amp; OCT</span><span class="jp">画像</span></li>
       </ul>
     </div>
   </div>
@@ -1168,14 +1215,16 @@
     <p class="eyebrow">Lenses</p>
     <h1 class="page-title">The frame is half the story.</h1>
     <p class="lede">
-      Every prescription is fitted with Japanese lenses from HOYA and TOKAI Optical,
-      measured and edged for your exact frame and face. No off-the-shelf approximations.
+      Every prescription is fitted with Japanese lenses from HOYA, TOKAI Optical
+      and Nikon, measured and edged for your exact frame and face. No off-the-shelf
+      approximations.
     </p>
   </div>
   <div class="wrap" style="padding-bottom:clamp(56px,9vh,110px);">
     <div class="partners reveal">
       <img src="https://static.wixstatic.com/media/533739_ffcb4334955b4455b55937d5a7338e25~mv2.png" alt="HOYA lenses">
       <img src="https://static.wixstatic.com/media/533739_b05ef172a954406eb42549b5a40f38c1~mv2.jpg" alt="TOKAI Optical lenses" style="height:clamp(70px,9.6vw,103px);" onerror="this.onerror=null;this.src='https://static.wixstatic.com/media/533739_d25e9d5b7a974cd49cf2ece73a69b389~mv2.jpg';this.style.height='clamp(50px,7.5vw,78px)';">
+      <img src="/nikon-logo.jpg" alt="Nikon lenses" style="height:clamp(70px,9.6vw,103px);">
       <span class="plabel">Our lens makers, from Japan</span>
     </div>
     <div id="lens-videos" class="lens-grid reveal" style="margin-top:1px;border-top:none;"></div>
@@ -1216,7 +1265,7 @@
       <div class="step">
         <span class="no">03</span>
         <h3>Craft</h3>
-        <p>Lenses are surfaced by HOYA or TOKAI and edged to the frame, then checked against the original measurements before collection.</p>
+        <p>Lenses are surfaced by HOYA, TOKAI or Nikon and edged to the frame, then checked against the original measurements before collection.</p>
       </div>
       <div class="step">
         <span class="no">04</span>
@@ -1249,12 +1298,12 @@
         </p>
         <p>
           So we keep the range small. We travel to Fukui to choose it. We fit every
-          pair in person, and we service what we sell for life. If that sounds slow,
+          pair in person, and adjust and care for them free whenever you drop in. If that sounds slow,
           it is. Good glasses are slow.
         </p>
         <p>
-          The store opens in September 2026. Eye test bookings are open now, and the first
-          collection is available online.
+          The store is now open at Westfield Southland, Cheltenham. Eye tests run
+          seven days a week, and the collection is available online.
         </p>
       </div>
     </div>
@@ -1331,7 +1380,7 @@
     <p class="eyebrow">Booking</p>
     <h1 class="page-title">Book a consultation.</h1>
     <p class="lede">
-      Book online in under a minute, with instant confirmation and easy rescheduling.
+      Book online in under a minute, with instant confirmation and easy rescheduling. Health fund optical extras can be claimed in store — use them before they reset on 31 December.
     </p>
   </div>
   <div class="wrap" style="padding-bottom:clamp(56px,9vh,110px);">
@@ -1407,7 +1456,7 @@
       <h3 id="pm-model"></h3>
       <p class="pm-price" id="pm-price"></p>
       <div id="pm-opts" hidden></div>
-      <p class="pm-note">Made in Japan · fitted in store · lifetime servicing</p>
+      <p class="pm-note">Made in Japan · fitted in store · free ongoing adjustments</p>
       <button class="btn btn-solid" id="pm-add" type="button" hidden>Add to cart</button>
       <a class="btn btn-solid" id="pm-buy">Buy on the online store</a>
       <p class="book-note" id="pm-note" style="margin-top:12px;">Opens our store in a new tab — this page stays right here.</p>
@@ -1426,7 +1475,7 @@
         <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
       </a>
     </nav>
-    <span>Australia · 日本製</span>
+    <span>Westfield Southland · Cheltenham · 日本製</span>
   </div>
 </footer>
 
@@ -1468,6 +1517,7 @@ const MEMBER_URL    = SHOP_BASE + "/pricing-plans/plans-pricing";
 const PLAN_URLS     = { essential:"", advanced:"", complete:"" };
 const WIX_CLIENT_ID = "12d75b6a-9d07-4c46-9e7a-3efea62728c9";  /* Wix Headless OAuth app */
 const NEWSLETTER_ENDPOINT = "";  /* plan B: a Formspree form URL */
+const META_PIXEL_ID = "";  /* Meta (Facebook) Pixel ID — fill in to track ad conversions */
 /* ▼▼ NEWSLETTER — WIX FORM ID ▼▼ */
 const WIX_NEWSLETTER_FORM_ID = "48179b9b-984c-4882-b5c7-02488c92e848";
 /* ▼▼ NEWSLETTER — CONSENT CHECKBOX FIELD KEY ▼▼  paste the checkbox field's key between the quotes */
@@ -1482,9 +1532,10 @@ const GALLERY       = [   /* Sabae craftsmanship photos (hero image excluded to 
 ];
 const LENS_VIDEOS   = {
   "HOYA":"https://video.wixstatic.com/video/533739_0a9bddb35670403596f46217362893be/1080p/mp4/file.mp4",
-  "TOKAI":"https://video.wixstatic.com/video/533739_d1bacbed14bf4585afe715d7096e5165/1080p/mp4/file.mp4"
+  "TOKAI":"https://video.wixstatic.com/video/533739_d1bacbed14bf4585afe715d7096e5165/1080p/mp4/file.mp4",
+  "NIKON":"/nikon-lens.mp4"
 };
-const STORE_PHOTO   = "";  /* shopfront photo for the homepage feature slot */
+const STORE_PHOTO   = "/store-front.jpg";  /* shopfront photo for the homepage feature slot */
 const BRAND_IMG_POS = { };   /* per-brand crop focus tweaks, e.g. {"DITA":"center bottom"} */
 const BRAND_IMAGES  = {
   "DITA":"https://static.wixstatic.com/media/533739_aaf7ff52832e41a59064221903c20895~mv2.jpg",
@@ -1577,7 +1628,7 @@ const cardHTML = p => {
   return `
   <a class="card ${p.oos?'soldout':''}" href="#" data-idx="${PRODUCTS.indexOf(p)}" aria-label="${p.brand} ${p.model} — view details">
     ${p.oos?'<span class="oos">Sold out</span>':''}
-    <div class="ph"><img src="${src}" alt="${p.brand} ${p.model}" loading="lazy" onerror="this.onerror=null;this.src='${fall}'"></div>
+    <div class="ph"><img src="${src}" alt="${p.brand} ${p.model} — Japanese-made frame" loading="lazy" onerror="this.onerror=null;this.src='${fall}'"></div>
     <span class="brand">${p.brand}</span>
     <span class="model">${p.model}</span>
     <span class="price">${p.oos?'Join waitlist':'$'+p.price}</span>
@@ -1721,7 +1772,7 @@ if(gs.length){
 const lv=document.getElementById('lens-videos');
 const lvEntries=Object.entries(LENS_VIDEOS).filter(([k,v])=>v&&v.trim());
 if(lvEntries.length){
-  lv.innerHTML=lvEntries.map(([k,v])=>`<div class="lens" style="padding:16px;"><video autoplay muted loop playsinline controls controlslist="nodownload noremoteplayback" disablepictureinpicture oncontextmenu="return false" style="width:100%;display:block;" src="${v}"></video><p class="grid-note" style="margin-top:10px;">${k}</p></div>`).join('');
+  lv.innerHTML=lvEntries.map(([k,v])=>`<div class="lens" style="padding:16px;"><video autoplay muted loop playsinline controls controlslist="nodownload noremoteplayback" disablepictureinpicture oncontextmenu="return false" onerror="this.closest('.lens').style.display='none'" style="width:100%;display:block;" src="${v}"></video><p class="grid-note" style="margin-top:10px;">${k}</p></div>`).join('');
 }else{
   lv.style.display='none';
 }
@@ -1735,7 +1786,12 @@ if(INSTAGRAM_URL){ ig.href=INSTAGRAM_URL; } else { ig.style.display='none'; }
 /* storefront photo slot */
 const sp=document.getElementById('store-photo');
 if(STORE_PHOTO){
-  sp.innerHTML=`<figure style="border:1px solid var(--line);"><img src="${STORE_PHOTO}" alt="MEGANE store, Melbourne" style="width:100%;display:block;aspect-ratio:21/9;object-fit:cover;"></figure>`;
+  sp.innerHTML=`<figure style="border:1px solid var(--line);margin:0;"><img src="${STORE_PHOTO}" alt="MEGANE Optical store at Westfield Southland, Cheltenham" style="width:100%;display:block;aspect-ratio:21/9;object-fit:cover;"></figure>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px;">
+    <img src="/store-interior.jpg" alt="Japanese eyewear displays inside MEGANE Optical" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--line);display:block;">
+    <img src="/store-craft.jpg" alt="Handmade Kaneko Optical frames from Sabae, Japan" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--line);display:block;">
+    <img src="/store-equipment.jpg" alt="Comprehensive eye examination room with clinical equipment" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--line);display:block;">
+  </div>`;
 }else{
   /* no shopfront photo yet — hide the whole section; it appears when STORE_PHOTO is filled in */
   document.getElementById('store-section').style.display='none';
@@ -1811,6 +1867,7 @@ const pmodal=document.getElementById('pmodal');
 function openProduct(i){
   const p=PRODUCTS[i]; if(!p) return;
   document.getElementById('pm-img').src = p.imgUrl || thumb(p.img,1200,900);
+  document.getElementById('pm-img').alt = p.brand+' '+p.model+' — Japanese-made glasses';
   document.getElementById('pm-img').onerror=function(){this.onerror=null;this.src=p.imgUrl||(CDN+p.img);};
   document.getElementById('pm-brand').textContent=p.brand;
   document.getElementById('pm-model').textContent=p.model;
@@ -2019,12 +2076,24 @@ window.addEventListener('pageshow',e=>{
   document.body.style.overflow='';
 });
 
+/* Meta Pixel (loads only when an ID is configured) */
+if(META_PIXEL_ID){
+  !function(f,b,e,v,n,t,x){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;x=b.getElementsByTagName(e)[0];x.parentNode.insertBefore(t,x)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', META_PIXEL_ID);
+  fbq('track', 'PageView');
+}
+
 /* full-screen booking view */
 const bookview=document.getElementById('bookview');
 function openBookView(){
   const f=document.getElementById('bv-frame');
   if(!f.src) f.src=BOOKING_URL;
   bookview.hidden=false; document.body.style.overflow='hidden';
+  try{ if(window.fbq) fbq('track','Schedule'); }catch(e){}
 }
 function closeBookView(){ bookview.hidden=true; document.body.style.overflow=''; }
 document.getElementById('bv-home').addEventListener('click',closeBookView);
