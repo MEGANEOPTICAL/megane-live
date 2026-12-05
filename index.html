@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MEGANE Optical — Japanese Eyewear & Eye Tests · Westfield Southland</title>
+<title>MEGANE OPTOMETRISTS — Japanese Eyewear & Eye Tests · Westfield Southland</title>
 <meta name="description" content="Book a comprehensive eye test at Westfield Southland, Cheltenham — 7 days a week. Use your health fund optical extras before they reset on 31 Dec. Japanese-made frames from Sabae, with HOYA, TOKAI &amp; Nikon lenses.">
 <link rel="canonical" href="https://www.megane.com.au/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="MEGANE Optical">
-<meta property="og:title" content="MEGANE Optical — Japanese Eyewear &amp; Eye Tests · Westfield Southland">
+<meta property="og:site_name" content="MEGANE OPTOMETRISTS">
+<meta property="og:title" content="MEGANE OPTOMETRISTS — Japanese Eyewear &amp; Eye Tests · Westfield Southland">
 <meta property="og:description" content="Book a comprehensive eye test at Westfield Southland — 7 days a week. Use your health fund extras before they reset on 31 Dec.">
 <meta property="og:url" content="https://www.megane.com.au/">
 <meta property="og:image" content="https://www.megane.com.au/store-front.jpg">
@@ -21,7 +21,7 @@
 {
   "@context": "https://schema.org",
   "@type": "Optician",
-  "name": "MEGANE Optical",
+  "name": "MEGANE OPTOMETRISTS",
   "url": "https://www.megane.com.au/",
   "image": "https://www.megane.com.au/store-front.jpg",
   "email": "enquiry@megane.com.au",
@@ -42,6 +42,15 @@
     { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "10:00", "closes": "17:00" }
   ],
   "sameAs": ["https://www.instagram.com/megane_optometry/"],
+  "medicalSpecialty": "Optometric",
+  "availableService": [
+    { "@type": "MedicalTest", "name": "Comprehensive eye examination" },
+    { "@type": "MedicalTest", "name": "Diabetes eye examination" },
+    { "@type": "MedicalTest", "name": "Glaucoma check and visual field test" },
+    { "@type": "MedicalTest", "name": "Macular degeneration monitoring (OCT and retinal imaging)" },
+    { "@type": "MedicalProcedure", "name": "Contact lens fitting" },
+    { "@type": "MedicalProcedure", "name": "Emergency eye care and foreign body removal" }
+  ],
   "potentialAction": {
     "@type": "ReserveAction",
     "name": "Book an eye test",
@@ -816,19 +825,16 @@
   .cd-total{display:flex;justify-content:space-between;font-family:var(--disp);font-size:14px;letter-spacing:.1em;margin-bottom:12px;}
   .plan-join{margin-top:6px;}
 
+  /* ---------- clinical services grid (dark section) ---------- */
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(220,213,195,.22);border:1px solid rgba(220,213,195,.22);margin-top:20px;}
+  .svc-grid>div{background:var(--ink);padding:20px 22px;}
+  .svc-grid h4{font-family:var(--disp);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ivory);margin:0 0 8px;font-weight:500;}
+  .svc-grid p{font-size:13.5px;line-height:1.6;color:var(--greige);margin:0;}
+  @media(max-width:860px){.svc-grid{grid-template-columns:1fr;}}
+
   /* ---------- mini map: frozen view, our own label, click-through to Maps ---------- */
   .map-wrap{position:relative;}
   .map-cover{position:absolute;inset:0;display:block;}
-  .map-tag{
-    position:absolute;left:50%;top:50%;transform:translate(16px,-135%);
-    background:var(--ink);color:var(--ivory);
-    font-family:var(--disp);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
-    padding:6px 10px;white-space:nowrap;box-shadow:0 4px 12px rgba(27,25,22,.28);
-  }
-  .map-tag::after{
-    content:'';position:absolute;left:-5px;top:50%;transform:translateY(-50%);
-    border:5px solid transparent;border-right-color:var(--ink);border-left:0;
-  }
   .map-hint{
     position:absolute;right:10px;bottom:10px;
     background:var(--paper);color:var(--ink);border:1px solid var(--line);
@@ -982,7 +988,7 @@
     <div class="hero-right">
       <img src="https://static.wixstatic.com/media/533739_d5860f805a9a433e8c29905043016c49~mv2.jpg/v1/fit/w_1900,h_1200,q_85/533739_d5860f805a9a433e8c29905043016c49~mv2.jpg"
            onerror="this.onerror=null;this.src='https://static.wixstatic.com/media/533739_d5860f805a9a433e8c29905043016c49~mv2.jpg'"
-           alt="Japanese-made glasses at MEGANE Optical, Westfield Southland Melbourne">
+           alt="Japanese-made glasses at MEGANE OPTOMETRISTS, Westfield Southland Melbourne">
     </div>
   </div>
 
@@ -1089,11 +1095,10 @@
         <div class="visit-cell">
           <h3>Location</h3>
           <p>Westfield Southland, 1239 Nepean Hwy, Cheltenham VIC — every frame from the online collection on the shelf to try, fit and adjust in person.</p>
-          <p style="margin-top:14px;"><a class="btn-text" href="https://www.google.com/maps/search/?api=1&query=MEGANE%20Westfield%20Southland%20Cheltenham" target="_blank" rel="noopener">Get directions <span aria-hidden="true">→</span></a></p>
+          <p style="margin-top:14px;"><a class="btn-text" href="https://www.google.com/maps/search/?api=1&query=MEGANE%20OPTOMETRISTS%20Westfield%20Southland%20Cheltenham" target="_blank" rel="noopener">Get directions <span aria-hidden="true">→</span></a></p>
           <div class="map-wrap" style="margin-top:18px;border:1px solid var(--line);">
-            <iframe title="MEGANE — Westfield Southland map" src="https://maps.google.com/maps?q=MEGANE%20%E7%9B%AE%20Optometrists%2C%20Westfield%20Southland%2C%20Cheltenham%20VIC&output=embed" style="display:block;width:100%;height:280px;border:0;pointer-events:none;" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-            <a class="map-cover" href="https://www.google.com/maps/search/?api=1&query=MEGANE%20%E7%9B%AE%20Optometrists%2C%20Westfield%20Southland%2C%20Cheltenham%20VIC" target="_blank" rel="noopener" aria-label="Open MEGANE on Google Maps">
-              <span class="map-tag">MEGANE <span style="font-family:var(--jp-serif);">目</span></span>
+            <iframe title="MEGANE — Westfield Southland map" src="https://maps.google.com/maps?q=MEGANE%20OPTOMETRISTS%2C%20Westfield%20Southland%2C%20Cheltenham%20VIC&output=embed" style="display:block;width:100%;height:280px;border:0;pointer-events:none;" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <a class="map-cover" href="https://www.google.com/maps/search/?api=1&query=MEGANE%20OPTOMETRISTS%2C%20Westfield%20Southland%2C%20Cheltenham%20VIC" target="_blank" rel="noopener" aria-label="Open MEGANE on Google Maps">
               <span class="map-hint">Open in Google Maps ↗</span>
             </a>
           </div>
@@ -1163,8 +1168,9 @@
           isn't — and we'll tell you either way.
         </p>
         <p style="margin-top:16px;">
-          Health fund optical extras are welcome — claim towards your eye test and
-          glasses in store, with all major Australian funds. Most extras reset on
+          Medicare rebates apply to eligible eye examinations, and health fund
+          optical extras are welcome — claim towards your eye test and glasses in
+          store, with all major Australian funds. Most extras reset on
           31 December: if this year's optical allowance is still sitting there,
           now is the time to use it.
         </p>
@@ -1180,6 +1186,17 @@
         <li><span>Recalls on clinical need, never quotas</span><span class="jp">良心</span></li>
         <li><span>Retinal imaging &amp; OCT</span><span class="jp">画像</span></li>
       </ul>
+    </div>
+    <div class="wrap reveal" style="padding-bottom:clamp(44px,7vh,80px);">
+      <p class="eyebrow" style="color:var(--greige);">Clinical services</p>
+      <div class="svc-grid">
+        <div><h4>Comprehensive eye examinations</h4><p>Full vision and eye-health assessment with retinal imaging &amp; OCT. Medicare rebates apply to eligible eye examinations.</p></div>
+        <div><h4>Diabetes eye examinations</h4><p>Diabetic retinopathy checks, with and without dilated fundus examination.</p></div>
+        <div><h4>Glaucoma checks</h4><p>Eye-pressure measurement, visual field testing and OCT scans of the optic nerve.</p></div>
+        <div><h4>Macular degeneration monitoring</h4><p>OCT and retinal imaging to detect and track macular changes early.</p></div>
+        <div><h4>Contact lens fittings</h4><p>Fitting and teaching appointments, with Japanese and major-brand lenses.</p></div>
+        <div><h4>Emergency &amp; foreign body removal</h4><p>Same-day appointments for red, painful or injured eyes.</p></div>
+      </div>
     </div>
   </div>
 
@@ -1472,7 +1489,7 @@
     <button class="pm-x" data-cmcl aria-label="Close">×</button>
     <div class="pm-info" style="gap:14px;">
       <span class="brand">Contact</span>
-      <h3>MEGANE Optical</h3>
+      <h3>MEGANE OPTOMETRISTS</h3>
       <p class="pm-note" style="margin:0;">Westfield Southland, 1239 Nepean Hwy, Cheltenham VIC<br>Mon–Wed 9–5:30 · Thu–Fri 9–8 · Sat 9–5 · Sun 10–5</p>
       <p class="pm-note" style="margin:0;font-size:15px;color:var(--ink);">enquiry@megane.com.au</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
@@ -1556,6 +1573,8 @@ const PLAN_URLS     = { essential:"", advanced:"", complete:"" };
 const WIX_CLIENT_ID = "12d75b6a-9d07-4c46-9e7a-3efea62728c9";  /* Wix Headless OAuth app */
 const NEWSLETTER_ENDPOINT = "";  /* plan B: a Formspree form URL */
 const META_PIXEL_ID = "";  /* Meta (Facebook) Pixel ID — fill in to track ad conversions */
+const GOOGLE_TAG_ID = "AW-18611180929";  /* Google Ads tag */
+const GOOGLE_ADS_CONVERSION = "AW-18611180929/NvwUCLfaycUdEIGrwKpF";  /* Book an eye test */
 /* ▼▼ NEWSLETTER — WIX FORM ID ▼▼ */
 const WIX_NEWSLETTER_FORM_ID = "48179b9b-984c-4882-b5c7-02488c92e848";
 /* ▼▼ NEWSLETTER — CONSENT CHECKBOX FIELD KEY ▼▼  paste the checkbox field's key between the quotes */
@@ -1825,9 +1844,9 @@ if(INSTAGRAM_URL){ ig.href=INSTAGRAM_URL; } else { ig.style.display='none'; }
 const sp=document.getElementById('store-photo');
 if(STORE_PHOTO){
   sp.innerHTML=`<div class="store-grid">
-    <figure style="border:1px solid var(--line);margin:0;"><img src="${STORE_PHOTO}" alt="MEGANE Optical store at Westfield Southland, Cheltenham" style="width:100%;height:100%;display:block;object-fit:cover;"></figure>
+    <figure style="border:1px solid var(--line);margin:0;"><img src="${STORE_PHOTO}" alt="MEGANE OPTOMETRISTS store at Westfield Southland, Cheltenham" style="width:100%;height:100%;display:block;object-fit:cover;"></figure>
     <div class="store-mini">
-      <img src="/store-interior.jpg" alt="Japanese eyewear displays inside MEGANE Optical" loading="lazy">
+      <img src="/store-interior.jpg" alt="Japanese eyewear displays inside MEGANE OPTOMETRISTS" loading="lazy">
       <img src="/store-craft.jpg" alt="Handmade Kaneko Optical frames from Sabae, Japan" loading="lazy">
       <img src="/store-equipment.jpg" alt="Comprehensive eye examination room with clinical equipment" loading="lazy">
     </div>
@@ -2116,6 +2135,16 @@ window.addEventListener('pageshow',e=>{
   document.body.style.overflow='';
 });
 
+/* Google tag (loads only when an ID is configured) */
+if(GOOGLE_TAG_ID){
+  const gs=document.createElement('script');
+  gs.async=true; gs.src='https://www.googletagmanager.com/gtag/js?id='+GOOGLE_TAG_ID;
+  document.head.appendChild(gs);
+  window.dataLayer=window.dataLayer||[];
+  window.gtag=function(){dataLayer.push(arguments);};
+  gtag('js',new Date()); gtag('config',GOOGLE_TAG_ID);
+}
+
 /* Meta Pixel (loads only when an ID is configured) */
 if(META_PIXEL_ID){
   !function(f,b,e,v,n,t,x){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -2134,6 +2163,7 @@ function openBookView(){
   if(!f.src) f.src=BOOKING_URL;
   bookview.hidden=false; document.body.style.overflow='hidden';
   try{ if(window.fbq) fbq('track','Schedule'); }catch(e){}
+  try{ if(window.gtag && GOOGLE_ADS_CONVERSION) gtag('event','conversion',{send_to:GOOGLE_ADS_CONVERSION}); }catch(e){}
 }
 function closeBookView(){ bookview.hidden=true; document.body.style.overflow=''; }
 document.getElementById('bv-home').addEventListener('click',closeBookView);
