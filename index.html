@@ -836,7 +836,7 @@
   .map-wrap{position:relative;}
   .map-cover{position:absolute;inset:0;display:block;}
   .map-hint{
-    position:absolute;right:10px;bottom:10px;
+    position:absolute;right:10px;bottom:30px;
     background:var(--paper);color:var(--ink);border:1px solid var(--line);
     font-family:var(--disp);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
     padding:5px 9px;
@@ -934,7 +934,7 @@
 <!-- SEASONAL banner — in January swap back to:
 <div class="notice" data-nav="booking" style="cursor:pointer;"><b>Now open</b> <span>·</span> Westfield Southland <span>·</span> <u style="text-underline-offset:3px;">Book your eye test — 7 days a week</u></div>
 -->
-<div class="notice" data-nav="booking" style="cursor:pointer;"><b>Health fund extras expire 31 Dec</b> <span>·</span> <u style="text-underline-offset:3px;">Use yours — book an eye test</u></div>
+<div class="notice" data-nav="booking" style="cursor:pointer;"><b>End of year offer</b> <span>·</span> 50% off lenses · 30% off frames <span>·</span> In store only <span>·</span> <u style="text-underline-offset:3px;">Ends 31 Dec</u></div>
 
 <header>
   <div class="wrap nav">
@@ -1172,7 +1172,8 @@
           optical extras are welcome — claim towards your eye test and glasses in
           store, with all major Australian funds. Most extras reset on
           31 December: if this year's optical allowance is still sitting there,
-          now is the time to use it.
+          now is the time to use it. And until 31 December, our end of year
+          offer takes 50% off lenses and 30% off frames — in store only.
         </p>
         <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:32px;">
           <a class="btn btn-solid" data-nav="booking">Book an eye test</a>
@@ -1337,8 +1338,8 @@
     <p class="eyebrow">About</p>
     <h1 class="page-title">MEGANE means glasses.<br>That's the whole point.</h1>
     <p class="lede">
-      No invented heritage, no borrowed Italian name. めがね is simply the Japanese
-      word for spectacles — and everything we sell is simply, entirely, made in Japan.
+      No gimmicks, no made-up story. めがね is simply the Japanese word for
+      spectacles — and everything we sell is simply, entirely, made in Japan.
     </p>
   </div>
   <div class="panel">
@@ -1435,7 +1436,7 @@
     <p class="eyebrow">Booking</p>
     <h1 class="page-title">Book a consultation.</h1>
     <p class="lede">
-      Book online in under a minute, with instant confirmation and easy rescheduling. Health fund optical extras can be claimed in store — use them before they reset on 31 December.
+      Book online in under a minute, with instant confirmation and easy rescheduling. Health fund optical extras can be claimed in store, and our end of year offer — 50% off lenses, 30% off frames — runs in store until 31 December.
     </p>
   </div>
   <div class="wrap" style="padding-bottom:clamp(56px,9vh,110px);">
@@ -1572,7 +1573,7 @@ const MEMBER_URL    = SHOP_BASE + "/pricing-plans/plans-pricing";
 const PLAN_URLS     = { essential:"", advanced:"", complete:"" };
 const WIX_CLIENT_ID = "12d75b6a-9d07-4c46-9e7a-3efea62728c9";  /* Wix Headless OAuth app */
 const NEWSLETTER_ENDPOINT = "";  /* plan B: a Formspree form URL */
-const META_PIXEL_ID = "";  /* Meta (Facebook) Pixel ID — fill in to track ad conversions */
+const META_PIXEL_ID = "4451046048483580";  /* Meta Pixel — fires PageView + Schedule on booking */
 const GOOGLE_TAG_ID = "AW-18611180929";  /* Google Ads tag */
 const GOOGLE_ADS_CONVERSION = "AW-18611180929/NvwUCLfaycUdEIGrwKpF";  /* Book an eye test */
 /* ▼▼ NEWSLETTER — WIX FORM ID ▼▼ */
@@ -1584,7 +1585,7 @@ const INSTAGRAM_URL = "https://www.instagram.com/megane_optometry/";
 const VIDEO_URL     = "https://video.wixstatic.com/video/533739_262f574784d64a28a8786ea6b5cf6e0a/1080p/mp4/file.mp4";
 const GALLERY       = [   /* Sabae craftsmanship photos (hero image excluded to avoid duplication) */
   "https://static.wixstatic.com/media/533739_286b0999fb594de3b494b95b3500fc5e~mv2.jpg/v1/fit/w_1000,h_666,q_90,enc_avif,quality_auto/533739_286b0999fb594de3b494b95b3500fc5e~mv2.jpg",
-  "https://static.wixstatic.com/media/533739_b56b54d557564d37b4e993f0e14818c2~mv2.jpg/v1/fit/w_1465,h_2795,q_90,enc_avif,quality_auto/533739_b56b54d557564d37b4e993f0e14818c2~mv2.jpg",
+  "/gallery-craft.jpg",
   "https://static.wixstatic.com/media/533739_aaa7352658a54a1cb38bc7e57f38215f~mv2.jpg/v1/fit/w_1465,h_1703,q_90,enc_avif,quality_auto/533739_aaa7352658a54a1cb38bc7e57f38215f~mv2.jpg"
 ];
 const LENS_VIDEOS   = {
@@ -1821,7 +1822,7 @@ if(VIDEO_URL){
 const gal=document.getElementById('sabae-gallery');
 const gs=GALLERY.filter(u=>u&&u.trim());
 if(gs.length){
-  gal.innerHTML=gs.map(u=>`<img src="${u}" alt="Sabae craftsmanship" loading="lazy">`).join('');
+  gal.innerHTML=gs.map(u=>`<img src="${u}" alt="Sabae craftsmanship" loading="lazy" onerror="this.style.display='none'">`).join('');
 }else{
   gal.style.display='none';
 }
