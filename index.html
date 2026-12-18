@@ -883,6 +883,13 @@
     transform:scale(1.03);
     filter:brightness(1.05);
   }
+  /* hero slideshow — crossfade only */
+  .hero-right img{opacity:0;transition:opacity 1.6s ease;will-change:opacity;}
+  .hero-right img.on{opacity:1;}
+  .hs-dots{position:absolute;left:0;right:0;bottom:18px;display:flex;justify-content:center;gap:9px;z-index:2;}
+  .hs-dots i{width:22px;height:2px;background:rgba(255,255,255,.4);transition:background .4s;}
+  .hs-dots i.on{background:#fff;}
+  @media (prefers-reduced-motion:reduce){.hero-right img{transition:none;}}
   .reveal{transform:translateY(14px);transition:opacity 1.05s cubic-bezier(.16,1,.3,1),transform 1.05s cubic-bezier(.16,1,.3,1);}
   .cards{grid-template-columns:repeat(3,1fr);}
   @media(max-width:980px){.cards{grid-template-columns:repeat(2,1fr);}}
@@ -988,7 +995,14 @@
     <div class="hero-right">
       <img src="https://static.wixstatic.com/media/533739_d5860f805a9a433e8c29905043016c49~mv2.jpg/v1/fit/w_1900,h_1200,q_85/533739_d5860f805a9a433e8c29905043016c49~mv2.jpg"
            onerror="this.onerror=null;this.src='https://static.wixstatic.com/media/533739_d5860f805a9a433e8c29905043016c49~mv2.jpg'"
-           alt="Japanese-made glasses at MEGANE OPTOMETRISTS, Westfield Southland Melbourne">
+           alt="Japanese-made glasses at MEGANE OPTOMETRISTS, Westfield Southland Melbourne" class="on">
+      <!-- hero slideshow: add/remove <img class="hs"> lines below; they rotate every few seconds -->
+      <img class="hs" data-src="/hero-hinges.jpg" style="object-position:56% 45%;" alt="Engraved titanium hinges on handmade Japanese frames">
+      <img class="hs" data-src="/hero-naito.jpg" style="object-position:50% 55%;" alt="Naito Kumahachi handmade titanium frame">
+      <img class="hs" data-src="/hero-kaneko.jpg" style="object-position:50% 55%;" alt="Kaneko Optical frame from Sabae, established 1958">
+      <img class="hs" data-src="/hero-kaneko-window.jpg" style="object-position:76% 55%;" alt="Kaneko Optical acetate frame on a window sill">
+      <img class="hs" data-src="/hero-eyevan.jpg" style="object-position:50% 60%;" alt="EYEVAN acetate frame">
+      <div class="hs-dots" aria-hidden="true"></div>
     </div>
   </div>
 
@@ -2390,6 +2404,31 @@ observeReveals();
   } catch (e) {
     console.warn("Wix headless unavailable — falling back to store links", e);
   }
+})();
+</script>
+<script>
+/* hero slideshow — rotates .hero-right images every 5s; lazy-loads the rest after first paint */
+(function(){
+  var box=document.querySelector('.hero-right'); if(!box) return;
+  var imgs=[].slice.call(box.querySelectorAll('img')); if(imgs.length<2) return;
+  var dots=box.querySelector('.hs-dots'), i=0, t;
+  imgs.forEach(function(){ dots.appendChild(document.createElement('i')); });
+  var ds=dots.children; ds[0].className='on';
+  window.addEventListener('load',function(){ setTimeout(function(){
+    imgs.forEach(function(im){ if(im.dataset.src){ im.onerror=function(){ im.remove(); }; im.src=im.dataset.src; } });
+  },800); });
+  function show(n){
+    var live=imgs.filter(function(im){ return im.isConnected && im.complete && im.naturalWidth; });
+    if(live.length<2) return;
+    var cur=imgs[i]; var j=i;
+    do{ j=(j+1)%imgs.length; }while(!(imgs[j].isConnected && imgs[j].complete && imgs[j].naturalWidth) && j!==i);
+    if(j===i) return;
+    cur.classList.remove('on'); ds[i]&&ds[i].classList.remove('on');
+    imgs[j].classList.add('on'); ds[j]&&ds[j].classList.add('on'); i=j;
+  }
+  function go(){ clearInterval(t); t=setInterval(show,5000); }
+  document.addEventListener('visibilitychange',function(){ document.hidden?clearInterval(t):go(); });
+  go();
 })();
 </script>
 </body>
