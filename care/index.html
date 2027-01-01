@@ -139,7 +139,7 @@ function note(){
   const say=(a,w)=>a.length?a.join(' + ')+' '+w:'';
   const eye=pick('eye',{right:', right eye',left:', left eye',both:', both eyes'});
   const blur=[say(at('very'),'very blurry'),say(at('little'),'a little blurry')].filter(Boolean).join(', ');
-  return [cap(lens+', '+time+wear),cap(blur&&blur+eye),cap(say(at('clear'),'clear')),
+  return ['Recheck: '+lens+', '+time+wear+'.',cap(blur&&blur+eye),cap(say(at('clear'),'clear')),
     cap(pick('help',{up:'better with chin up',down:'better with chin down',push:'better when I move the frame',point:'better when I turn my head',closer:'better closer',further:'better further away',no:'nothing helps'})),
     cap(list('feel',{headache:'headache/tired eyes',dizzy:'dizzy',tilt:'floors/lines look bent',sides:'blurry at sides',stairs:'stairs tricky',neck:'sore neck'})),
     cap(list('fit',{slide:'frame slides down',crooked:'frame crooked',pinch:'frame pinches'}))].filter(Boolean).join(' ');
