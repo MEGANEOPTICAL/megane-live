@@ -3,157 +3,228 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>New glasses not comfortable? · MEGANE</title>
-<!-- Hidden aftercare page: reached only from the QR code on the card handed out with new glasses. Not linked, not in the sitemap, no ad tracking. -->
+<title>New glasses check · MEGANE</title>
+<!-- Hidden aftercare page: reached only from the QR code on the card handed out with new glasses. Not linked, not in the sitemap, no ad tracking.
+     A step-by-step questionnaire. Answers stay on the customer's phone: nothing is sent anywhere. Only the "wear them until" date is remembered. -->
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#F7F3EB">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--ivory:#F7F3EB;--paper:#FFFDF8;--ink:#1B1916;--soft:#4A453C;--beige:#D9C6A5;--vermilion:#A92F20;--line:rgba(27,25,22,.2);--disp:'Jost',sans-serif;--body:'Zen Kaku Gothic New',sans-serif}
+:root{--ivory:#F7F3EB;--paper:#FFFDF8;--ink:#1B1916;--soft:#4A453C;--beige:#D9C6A5;--vermilion:#A92F20;--line:rgba(27,25,22,.22);--disp:'Jost',sans-serif;--body:'Zen Kaku Gothic New',sans-serif}
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--ivory);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--ivory);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
 [hidden]{display:none!important}
-.wrap{max-width:640px;margin:0 auto;padding:0 22px}
-header{padding:22px 0 0}
-header span{font:500 17px var(--disp);letter-spacing:.3em}
-h1{font:500 clamp(32px,8.6vw,46px)/1.1 var(--disp);margin:30px 0 14px;text-wrap:balance}
-h2{font:500 27px/1.2 var(--disp);margin-bottom:12px;text-wrap:balance}
-section{padding:36px 0 0}
-a{color:inherit}a[href^="tel"]{white-space:nowrap}
+button,textarea{font:inherit;color:inherit}
+a{color:inherit}
+a[href^="tel"]{white-space:nowrap}
 :focus-visible{outline:3px solid var(--vermilion);outline-offset:3px}
-.urgent{background:var(--paper);border:1.5px solid var(--vermilion);border-radius:14px;padding:16px 18px;margin-top:24px;font-size:16px}
-.urgent strong{display:block;font:500 19px/1.3 var(--disp);color:var(--vermilion);margin-bottom:4px}
-.pick{border:0;display:grid;gap:12px}
-.pick legend{font:500 27px/1.2 var(--disp);margin-bottom:14px}
-.pick label{position:relative;display:block;cursor:pointer}
-.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
-.pick span{display:block;border:2px solid var(--line);border-radius:16px;background:var(--paper);padding:16px 18px}
-.pick b{display:block;font:500 21px/1.3 var(--disp)}
-.pick small{font-size:15.5px;color:var(--soft)}
-.pick input:checked+span{border-color:var(--ink);background:var(--ink);color:var(--ivory)}
-.pick input:checked+span small{color:#ddd5c6}
-.pick input:focus-visible+span{outline:3px solid var(--vermilion);outline-offset:3px}
-.time{font-size:17px;margin-bottom:10px}
-details{border-top:1px solid var(--line)}
-details:last-of-type{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;font:500 19px/1.35 var(--disp);padding:16px 0;min-height:58px}
-summary::-webkit-details-marker{display:none}
-summary:after{content:"+";font:400 26px/1 var(--disp);color:var(--vermilion);flex:none}
-details[open] summary:after{content:"–"}
-details ul{padding:0 0 18px 20px;display:grid;gap:8px}
-.check{list-style:none;display:grid}
-.check label{display:flex;gap:14px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer}
-.check input{flex:none;width:24px;height:24px;margin-top:2px;accent-color:var(--ink)}
-.next{margin-top:44px;background:var(--ink);color:var(--ivory);padding:44px 0 48px}
-.next p{color:#e6dfd2}
-.opt{border-top:1px solid rgba(247,243,235,.28);padding-top:22px;margin-top:24px}
-.opt h3{font:500 21px/1.3 var(--disp);margin-bottom:6px}
-.btn{display:block;width:100%;text-align:center;border:0;cursor:pointer;background:var(--beige);color:var(--ink);font:500 19px/1.3 var(--disp);padding:17px 24px;border-radius:999px;text-decoration:none;margin-top:16px}
-footer{background:var(--ink);color:#cfc7b8;font-size:15px;padding:0 0 34px}
-footer a{display:inline-block;padding:6px 0}
-.bookview{position:fixed;inset:0;z-index:20;background:#fff}
-.bookview iframe{display:block;width:100%;height:100%;border:0}
-.bookview button{position:absolute;top:10px;right:10px;background:var(--ink);color:var(--ivory);border:0;font:500 15px var(--disp);padding:13px 18px;cursor:pointer}
-@media(min-width:560px){.pick{grid-template-columns:1fr 1fr}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1:focus,h2:focus{outline:none}
+.wrap{width:100%;max-width:560px;margin:0 auto;padding:0 22px}
+header{padding:16px 0 0}
+.top{display:flex;align-items:center;justify-content:space-between;min-height:48px}
+.top span{font:500 17px var(--disp);letter-spacing:.3em}
+.back{background:none;border:0;cursor:pointer;font:500 17px var(--disp);padding:12px 0 12px 16px}
+.bar{height:5px;border-radius:9px;background:var(--line);margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--vermilion);border-radius:9px;transition:width .25s}
+main{flex:1;padding:30px 0 44px}
+h1{font:500 clamp(34px,9vw,46px)/1.1 var(--disp);margin-bottom:16px;text-wrap:balance}
+h2{font:500 29px/1.18 var(--disp);text-wrap:balance}
+.sub{color:var(--soft);margin-top:10px}
+.opts{display:grid;gap:12px;margin-top:24px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;text-align:left;cursor:pointer;background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:13px 18px;font:500 20px/1.3 var(--disp)}
+.opt small{display:block;font:400 15.5px/1.45 var(--body);color:var(--soft)}
+.opt:active,.opt[aria-pressed=true],.opt[aria-checked=true]{border-color:var(--ink);background:var(--ink);color:var(--ivory)}
+.opt:active small,.opt[aria-pressed=true] small{color:#ddd5c6}
+.opt .box{flex:none;width:24px;height:24px;border:2px solid currentColor;border-radius:6px;display:grid;place-items:center;font:600 17px/1 var(--disp)}
+.opt[aria-checked=true] .box:after{content:"✓"}
+.btn{display:block;width:100%;text-align:center;cursor:pointer;background:var(--ink);color:var(--ivory);border:2px solid var(--ink);font:500 20px/1.3 var(--disp);padding:16px 22px;border-radius:999px;text-decoration:none;margin-top:22px}
+.btn.line{background:none;color:var(--ink)}
+.signs{margin:18px 0 0 20px;display:grid;gap:6px}
+.again{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:22px}
+.tips{margin:12px 0 0 20px;display:grid;gap:10px}
+.block{margin-top:32px;padding-top:26px;border-top:1px solid var(--line)}
+.block h3{font:500 22px/1.25 var(--disp);margin-bottom:6px}
+.date{display:block;font:500 23px/1.3 var(--disp);color:var(--vermilion);margin-top:16px;text-wrap:balance}
+.note{display:block;width:100%;margin-top:14px;background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:14px 16px;font:400 17px/1.5 var(--body);resize:none;overflow:hidden}
+.fine{font-size:15.5px;color:var(--soft);margin-top:12px}
+.restart{background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:14px 0;margin-top:22px}
+footer{border-top:1px solid var(--line);padding:18px 0 26px;font-size:15px;color:var(--soft)}
+.book{position:fixed;inset:0;z-index:20;background:#fff;display:flex;flex-direction:column}
+.book div{background:var(--ink);color:var(--ivory);padding:12px 16px;display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;font-size:15.5px;line-height:1.4}
+.book button{min-height:44px;cursor:pointer;border:1.5px solid var(--beige);background:none;color:var(--ivory);border-radius:999px;padding:0 15px;font:500 16px var(--disp);white-space:nowrap}
+.book iframe{flex:1;width:100%;border:0}
+@media(max-width:560px){.book div{grid-template-columns:1fr 1fr}.book p{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><span>MEGANE</span></div></header>
-<main>
-<div class="wrap">
-<h1>New glasses not quite right?</h1>
-<p>Most people settle into new glasses within a few days to two weeks. Try these checks at home first. If they don't help, come back and see us.</p>
-<div class="urgent"><strong>Don't wait if you notice</strong>Sudden loss of vision, new flashes or floaters, eye pain, or sudden double vision. These aren't caused by getting used to glasses. Call us straight away on <a href="tel:+61385222288">(03) 8522 2288</a>, or go to your nearest emergency department if we're closed.</div>
-
-<section>
-<fieldset class="pick">
-<legend>Which lenses do you have?</legend>
-<label><input type="radio" name="lens" value="single"><span><b>Single vision</b><small>One power in the whole lens</small></span></label>
-<label><input type="radio" name="lens" value="multi"><span><b>Multifocal</b><small>Far at the top, near at the bottom</small></span></label>
-</fieldset>
-</section>
-
-<section id="single" hidden>
-<h2>Single vision: what's bothering you?</h2>
-<p class="time">Allow a few days, and up to two weeks after a bigger change in prescription.</p>
-<details><summary>Headache, tired eyes or feeling dizzy</summary><ul>
-<li>Wear the new pair all day if they're made for everyday use. Swapping back to your old pair makes it take longer.</li>
-<li>If you feel dizzy, take them off for a short break, then try again.</li>
-<li>It should get a little better every few days. If it's getting worse, don't push through. Come and see us.</li></ul></details>
-<details><summary>The floor tilts, or straight lines look curved</summary><ul>
-<li>This is common after a prescription change, especially for astigmatism. It usually fades as you wear them.</li>
-<li>Take care on stairs, and don't drive until you feel comfortable and can see clearly.</li></ul></details>
-<details><summary>Things look blurry</summary><ul>
-<li>Clean both sides of the lenses with lens spray and a soft cloth.</li>
-<li>Check you're using them for the right distance. Reading glasses make far things blurry. Distance glasses can make close things blurry, especially from your 40s.</li>
-<li>Cover one eye, then the other. Note which eye is blurry and at what distance. It helps us a lot.</li></ul></details>
-<details><summary>They slip, pinch or sit crooked</summary><ul>
-<li>Look in a mirror. Both lenses should be level, with your eyes in about the same spot in each one.</li>
-<li>Please don't bend the frame yourself. Drop in and we'll adjust it for free.</li></ul></details>
-</section>
-
-<section id="multi" hidden>
-<h2>Multifocal: what's bothering you?</h2>
-<p class="time">Allow about two weeks of wearing them every day. First-time wearers can need a little longer.</p>
-<details><summary>Blurry or swimmy at the sides</summary><ul>
-<li>All multifocals have softer areas at the sides. Point your nose at what you want to see, instead of only moving your eyes.</li>
-<li>It becomes a habit with daily wear, and you'll notice the sides less.</li></ul></details>
-<details><summary>Stairs or the floor look blurry</summary><ul>
-<li>You're looking through the reading part. Tuck your chin down so you see the steps through the top of the lens.</li>
-<li>Hold the handrail until it feels natural.</li></ul></details>
-<details><summary>Reading or my phone is blurry</summary><ul>
-<li>Keep your head still and drop your eyes to the lower part of the lens.</li>
-<li>Hold the page about 40 cm away, straight in front of you, in good light.</li>
-<li>Push the glasses up. If they've slid down your nose, you'll miss the reading area.</li></ul></details>
-<details><summary>The computer is hard work, or my neck aches</summary><ul>
-<li>If you lift your chin to see the screen, lower the screen or raise your chair.</li>
-<li>Bring the screen to about arm's length and straight in front of you.</li>
-<li>If you're on a computer most of the day, ask us about a separate pair for the desk.</li></ul></details>
-<details><summary>Far away is blurry</summary><ul>
-<li>Lower your chin slightly so you look through the top of the lens.</li>
-<li>Gently lift or lower the frame a few millimetres. If it suddenly clears, the frame just needs adjusting. Drop in and we'll do it for free.</li></ul></details>
-<details><summary>Headache or feeling dizzy</summary><ul>
-<li>Start at home, sitting down, then build up to walking around.</li>
-<li>Wear them every day and avoid swapping back to your old pair.</li>
-<li>Don't drive until you feel comfortable and can see clearly.</li></ul></details>
-<details><summary>They slip, pinch or sit crooked</summary><ul>
-<li>With multifocals, a few millimetres makes a real difference to what you see.</li>
-<li>Please don't bend the frame yourself. Drop in and we'll adjust it for free.</li></ul></details>
-</section>
-
-<section id="before" hidden>
-<h2>Quick check before you book</h2>
-<ul class="check">
-<li><label><input type="checkbox"><span>I've worn them every day for about <span id="wait">two weeks</span></span></label></li>
-<li><label><input type="checkbox"><span>The lenses are clean</span></label></li>
-<li><label><input type="checkbox"><span>They sit straight and don't slide down</span></label></li>
-<li><label><input type="checkbox"><span>I've tried the tips for what's bothering me</span></label></li>
-</ul>
-</section>
-</div>
-
-<section class="next" id="help"><div class="wrap">
-<h2>Still not right? Come back and see us.</h2>
-<p>We'd much rather fix it than have you put up with it.</p>
-<div class="opt"><h3>If the fit feels off</h3><p>Drop in any time we're open. Adjustments are free and you don't need an appointment.</p></div>
-<div class="opt"><h3>If your vision still isn't right</h3><p>Book another eye test and we'll check your eyes and your new glasses. Please bring your new pair and your old pair.</p>
-<button class="btn" type="button" id="book">Book an eye test</button></div>
-</div></section>
-</main>
-<footer><div class="wrap">Shop 2114, Level 2, Westfield Southland<br><a href="tel:+61385222288">(03) 8522 2288</a><br>This page is general advice and doesn't replace an eye examination.</div></footer>
-<div class="bookview" id="bookview" hidden role="dialog" aria-label="Book an eye test"><iframe id="bvf" title="Book an eye test at MEGANE"></iframe><button type="button" id="bvx">Close</button></div>
+<header><div class="wrap"><div class="top"><span>MEGANE</span><button class="back" type="button" id="back" hidden>Back</button></div><div class="bar" id="bar" hidden role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100"><i></i></div></div></header>
+<main><div class="wrap" id="app"><h1>New glasses not quite right?</h1><p>Call us on <a href="tel:+61385222288">(03) 8522 2288</a> or drop in to the store.</p></div></main>
+<footer><div class="wrap">Shop 2114, Level 2, Westfield Southland<br><a href="tel:+61385222288">(03) 8522 2288</a><br>This is general advice and doesn't replace an eye examination.</div></footer>
+<div class="book" id="bookview" hidden role="dialog" aria-modal="true" aria-label="Book an eye test"><div><p id="bookmsg" role="status"></p><button type="button" id="bvcopy">Copy note again</button><button type="button" id="bvx">Close</button></div><iframe id="bvf" title="Book an eye test at MEGANE"></iframe></div>
 <script>
-const $=i=>document.getElementById(i);
-document.querySelectorAll('input[name=lens]').forEach(r=>{r.checked=false;r.addEventListener('change',()=>{
-  $('single').hidden=r.value!=='single';$('multi').hidden=r.value!=='multi';$('before').hidden=false;
-  $('wait').textContent=r.value==='multi'?'two weeks':'one to two weeks';
-  $(r.value).scrollIntoView({block:'start'});
-})});
-const B="https://app.ooptify.com/bookings?locationId=b9f726b2-f9c2-4943-9e5f-b4d93f5cbb07",bv=$('bookview'),fr=$('bvf');
-$('book').addEventListener('click',()=>{if(!fr.src)fr.src=B;bv.hidden=false;document.body.style.overflow='hidden';$('bvx').focus()});
-$('bvx').addEventListener('click',()=>{bv.hidden=true;document.body.style.overflow='';$('book').focus()});
+const BOOKING_URL="https://app.ooptify.com/bookings?locationId=b9f726b2-f9c2-4943-9e5f-b4d93f5cbb07";
+// Which appointment type should a recheck choose, e.g. "Short Eye Test"? Left empty, nothing is suggested.
+const RECHECK_TYPE="";
+
+const $=i=>document.getElementById(i), app=$('app');
+let A={}, at=-1; // answers, and the step on screen (-1 = start)
+const blurOf=k=>A[k]==='little'||A[k]==='very';
+const anyBlur=()=>['dist','comp','near'].some(blurOf);
+const allDay=()=>A.lens!=='single'||A.use==='every'; // glasses meant to be worn all day
+const has=(k,v)=>(A[k]||[]).includes(v);
+const BLUR=[['clear','Clear'],['little','A little blurry'],['very','Very blurry']];
+
+// Every question, in order. `when` decides whether this customer is asked it.
+const Q=[
+ {k:'urgent',t:'First, do you have any of these?',list:['Sudden loss of vision','New flashes of light, or lots of new floaters','Eye pain','Sudden double vision'],o:[['no','No, none of these'],['yes','Yes, I do']]},
+ {k:'lens',t:'Which lenses do you have?',o:[['multi','Multifocal','Far at the top, near at the bottom'],['single','Single vision','One power in the whole lens'],['unsure',"I'm not sure"]]},
+ {k:'use',t:'What do you wear them for?',when:()=>A.lens==='single',o:[['every','Everything, all day'],['far','Far away','Driving, TV'],['computer','Computer'],['read','Reading','Books, phone']]},
+ {k:'time',t:'How long have you had them?',o:[['new','Less than a week'],['mid','1 to 2 weeks'],['old','More than 2 weeks']]},
+ {k:'wear',t:'How have you been wearing them?',when:allDay,o:[['full','All day, every day'],['onoff','On and off','I take them off, or go back to my old pair']]},
+ {k:'dist',t:'How clear is far away?',s:'Look at the TV, a road sign or a face across the room, with your new glasses on.',when:()=>allDay()||A.use==='far',o:BLUR},
+ {k:'comp',t:'How clear is the computer?',s:'Sit the way you normally do.',when:()=>allDay()||A.use==='computer',o:[...BLUR,['none',"I don't use one"]]},
+ {k:'near',t:'How clear is reading?',s:'Try a book or your phone, about 40 cm away, in good light.',when:()=>allDay()||A.use==='read',o:BLUR},
+ {k:'eye',t:'Which eye is blurry?',s:'Cover one eye, then the other.',when:anyBlur,o:[['right','Right eye'],['left','Left eye'],['both','Both eyes'],['dunno',"I can't tell"]]},
+ {k:'help',t:'Does anything make it clearer?',s:'Try each one now.',when:anyBlur,o:()=>A.lens==='multi'
+   ?[['up','Lifting my chin'],['down','Lowering my chin'],['push','Moving the glasses up or down'],['point','Turning my head to face it'],['no','Nothing helps']]
+   :[['push','Moving the glasses up or down'],['closer','Moving closer'],['further','Moving further away'],['no','Nothing helps']]},
+ {k:'feel',t:'Have you noticed any of these?',s:'Choose all that apply.',multi:true,none:'None of these',o:()=>[['headache','Headache or tired eyes'],['dizzy','Dizzy or off balance'],['tilt','Floors or straight lines look bent'],...(A.lens==='multi'?[['sides','Blurry at the sides'],['stairs','Stairs are tricky'],['neck','Sore neck']]:[])]},
+ {k:'fit',t:'How do they sit on your face?',s:'Look in a mirror. Choose all that apply.',multi:true,none:'Straight and comfortable',o:[['slide','They slide down'],['crooked','They look crooked'],['pinch','They pinch or hurt']]}
+];
+const opts=q=>typeof q.o==='function'?q.o():q.o;
+// The questions for this customer. Answers that no longer fit (they went back and changed something) are dropped.
+function asked(){
+  return Q.filter(q=>{
+    if(q.when&&!q.when()){delete A[q.k];return false}
+    const ok=opts(q).map(o=>o[0]);
+    if(q.multi&&A[q.k])A[q.k]=A[q.k].filter(v=>ok.includes(v));
+    else if(A[q.k]!==undefined&&!ok.includes(A[q.k]))delete A[q.k];
+    return true;
+  });
+}
+
+// ---------- what to tell them ----------
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'})};
+function outcome(){
+  const very=['dist','comp','near'].some(k=>A[k]==='very'), one=anyBlur()&&(A.eye==='right'||A.eye==='left');
+  const fit=(A.fit||[]).length>0||A.help==='push', settled=allDay()?A.time==='old'&&A.wear==='full':A.time!=='new';
+  if(!anyBlur()&&!(A.feel||[]).length&&!fit)return{type:'good'};
+  if(very||one)return{type:'book',fit,early:!settled}; // more than settling in: don't make them wait
+  if(fit)return{type:'fit',settled};
+  if(settled)return{type:'book',fit};
+  return{type:'wait',days:allDay()&&(A.time==='new'||A.wear==='onoff')?14:7};
+}
+function tips(){
+  const m=A.lens==='multi',t=[],add=(c,x)=>{if(c)t.push(x)};
+  add(has('feel','dizzy')||has('feel','tilt'),"Take care on stairs, and don't drive until you feel steady and can see clearly.");
+  add(m&&blurOf('near'),'To read, keep your head still and drop your eyes to the bottom of the lens. Hold the page about 40 cm away.');
+  add(m&&blurOf('dist'),'For far away, lower your chin a little so you look through the top of the lens.');
+  add(m&&(blurOf('comp')||has('feel','neck')),"At the computer, lower the screen or raise your chair, so you don't have to lift your chin.");
+  add(m&&has('feel','sides'),'All multifocals are softer at the sides. Point your nose at what you want to see.');
+  add(m&&has('feel','stairs'),'On stairs, tuck your chin down and look through the top of the lens. Hold the handrail.');
+  add(A.use==='read'&&blurOf('near'),"Hold the page about 40 cm away, in good light. Far away will look blurry through reading glasses, and that's normal.");
+  add(A.use==='every'&&A.dist==='clear'&&(blurOf('comp')||blurOf('near')),'Glasses made for far away can make close things blurry, especially from your 40s. Tell us if you need to read or use a screen with them.');
+  add(has('feel','headache')&&allDay()&&!(A.time==='old'&&A.wear==='full'),'Going back to your old pair makes it take longer. If your eyes get tired, take a short break, then put the new pair back on.');
+  add(anyBlur(),'Clean both sides of the lenses with lens spray and a soft cloth, then check again.');
+  return t.slice(0,4);
+}
+// A very short summary for the "Additional Notes" box of the booking: what's blurry comes first.
+function note(){
+  const cap=x=>x?x.charAt(0).toUpperCase()+x.slice(1)+'.':'', pick=(k,m)=>m[A[k]]||'', list=(k,m)=>(A[k]||[]).map(x=>m[x]).join(', ');
+  const lens=A.lens==='multi'?'multifocal':A.lens==='unsure'?'new glasses':'single vision ('+pick('use',{every:'all day',far:'distance',computer:'computer',read:'reading'})+')';
+  const time=pick('time',{new:'under 1 week',mid:'1-2 weeks',old:'over 2 weeks'}), wear=pick('wear',{full:', worn full time',onoff:', worn on and off'});
+  const at=m=>[['near','reading'],['comp','computer'],['dist','distance']].filter(([k])=>A[k]===m).map(x=>x[1]);
+  const say=(a,w)=>a.length?a.join(' + ')+' '+w:'';
+  const eye=pick('eye',{right:', right eye',left:', left eye',both:', both eyes'});
+  const blur=[say(at('very'),'very blurry'),say(at('little'),'a little blurry')].filter(Boolean).join(', ');
+  return [cap(lens+', '+time+wear),cap(blur&&blur+eye),cap(say(at('clear'),'clear')),
+    cap(pick('help',{up:'better with chin up',down:'better with chin down',push:'better when I move the frame',point:'better when I turn my head',closer:'better closer',further:'better further away',no:'nothing helps'})),
+    cap(list('feel',{headache:'headache/tired eyes',dizzy:'dizzy',tilt:'floors/lines look bent',sides:'blurry at sides',stairs:'stairs tricky',neck:'sore neck'})),
+    cap(list('fit',{slide:'frame slides down',crooked:'frame crooked',pinch:'frame pinches'}))].filter(Boolean).join(' ');
+}
+
+// ---------- screens ----------
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const saved=()=>{try{return JSON.parse(localStorage.getItem('megane-care')||'null')}catch(e){return null}};
+const save=v=>{try{v?localStorage.setItem('megane-care',JSON.stringify(v)):localStorage.removeItem('megane-care')}catch(e){}};
+function paint(html,pct){
+  app.innerHTML=html;$('back').hidden=at<0;
+  $('bar').hidden=pct==null;if(pct!=null){$('bar').firstElementChild.style.width=pct+'%';$('bar').setAttribute('aria-valuenow',pct)}
+  scrollTo(0,0);const h=app.querySelector('h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}
+}
+function start(){
+  const s=saved();
+  paint((s?`<div class="again">Last time we suggested wearing them until <b>${esc(s.until)}</b>. Still not right? Answer the questions again and we'll help you book.</div>`:'')+
+  `<h1>New glasses not quite right?</h1><p>Answer a few quick questions with your new glasses on. It takes about a minute.</p><p class="sub">We'll tell you what to try, and help you book if you need to see us.</p><button class="btn" type="button" id="go">Start</button>`);
+  $('go').onclick=()=>{A={};move(0)};
+}
+function question(q,i,n){
+  const os=opts(q), m=q.multi, cur=A[q.k];
+  const items=(m?[...os,['',q.none]]:os).map(([v,l,s])=>`<button type="button" class="opt" data-v="${v}" ${m?`role="checkbox" aria-checked="${v?has(q.k,v):!!cur&&!cur.length}"`:`aria-pressed="${cur===v}"`}>${m?'<span class="box" aria-hidden="true"></span>':''}<span>${esc(l)}${s?`<small>${esc(s)}</small>`:''}</span></button>`).join('');
+  paint(`<h2>${esc(q.t)}</h2>${q.s?`<p class="sub">${esc(q.s)}</p>`:''}${q.list?`<ul class="signs">${q.list.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<div class="opts" role="group" aria-label="${esc(q.t)}">${items}</div>${m?'<button class="btn" type="button" id="next" hidden>Continue</button>':''}`,Math.round((i+1)/(n+1)*100));
+  const bs=[...app.querySelectorAll('.opt')], next=$('next');
+  if(m){next.hidden=!(cur&&cur.length);next.onclick=()=>move(at+1)}
+  bs.forEach(b=>b.onclick=()=>{
+    const v=b.dataset.v;
+    if(!m){A[q.k]=v;return move(at+1)}
+    if(!v){A[q.k]=[];return move(at+1)}
+    const c=new Set(A[q.k]||[]);c.has(v)?c.delete(v):c.add(v);
+    A[q.k]=os.map(o=>o[0]).filter(x=>c.has(x));
+    bs.forEach(x=>x.setAttribute('aria-checked',!!x.dataset.v&&c.has(x.dataset.v)));next.hidden=!c.size;
+  });
+}
+const noteBlock=(title,text,line)=>`<div class="block"><h3>${title}</h3><p>${text}</p><textarea class="note" id="note" rows="4" aria-label="Note for your booking">${esc(note())}</textarea><button class="btn${line?' line':''}" type="button" id="copybook">Copy note and book</button><p class="fine">When you book, paste it into <b>Additional Notes</b> on the last step. Please bring your new pair and your old pair.</p></div>`;
+const tipBlock=title=>{const t=tips();return t.length?`<div class="block"><h3>${title}</h3><ul class="tips">${t.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''};
+function result(){
+  const r=outcome();let h;
+  if(r.type!=='wait')save(null);
+  if(r.type==='good')h=`<h2>That all sounds good.</h2><p class="sub">You can see clearly and they fit well. If something still bothers you, drop in or call us on <a href="tel:+61385222288">(03) 8522 2288</a>.</p>`;
+  else if(r.type==='wait'){
+    const until=addDays(r.days);save({until});
+    h=allDay()
+      ?`<h2>Give them ${r.days===14?'two full weeks':'one more week'} first.</h2><p class="sub">${A.wear==='onoff'?'Taking them on and off makes it harder to get used to them. ':''}Most people settle in within two weeks of wearing them all day, every day.</p><p class="date">Wear them full time until ${until}</p>`
+      :`<h2>Give them one more week first.</h2><p class="sub">Use them every time you ${{far:'need to see far away',computer:'use the computer',read:'read'}[A.use]}, instead of your old pair.</p><p class="date">Keep going until ${until}</p>`;
+    h+=tipBlock('Try this')+noteBlock('Still not right after that?',"Scan the card again, or book now for a day after that. We've written a note for you.",true);
+  }else if(r.type==='fit')
+    h=`<h2>They probably just need adjusting.</h2><p class="sub">A few millimetres can change how well you see${A.lens==='multi'?', especially with multifocals':''}. Drop in any time we're open. It's free and you don't need an appointment.</p><p class="sub">Please don't bend the frame yourself.</p>`
+      +tipBlock('Until then')+(r.settled?'':`<div class="block"><h3>Then give them time</h3><p>Once they're adjusted, wear them ${allDay()?'all day, every day, for two weeks':'every time you need them for a week'}.</p></div>`)
+      +noteBlock('Already had them adjusted?',"Book another eye test. We've written a note for you.",true);
+  else h=`<h2>Let's check them for you.</h2><p class="sub">${r.early?"That's more than we'd expect from settling in, so don't wait. ":"You've given them enough time, so let's find out why. "}We'll check your eyes and your new glasses${r.fit?', and adjust the fit':''}.</p>`
+      +noteBlock('Your note is ready',"It tells us what's wrong before you arrive. Change it if you like.")+tipBlock('Until then');
+  paint(h+'<button class="restart" type="button" id="re">Start again</button>',100);
+  $('re').onclick=()=>{A={};move(-1)};
+  const n=$('note');
+  if(n){const grow=()=>{n.style.height='auto';n.style.height=n.scrollHeight+4+'px'};grow();n.oninput=grow;if(document.fonts)document.fonts.ready.then(grow);$('copybook').onclick=book}
+}
+function urgent(){
+  paint(`<h2>Please call us now.</h2><p class="sub">This isn't caused by getting used to new glasses, and it shouldn't wait.</p><a class="btn" href="tel:+61385222288">Call (03) 8522 2288</a><p style="margin-top:22px">If we're closed or you can't get through, go to your nearest emergency department.</p><button class="restart" type="button" id="re">Start again</button>`);
+  $('re').onclick=()=>{A={};move(-1)};
+}
+function show(){
+  if(at<0)return start();
+  const qs=asked();
+  if(A.urgent==='yes'&&at>0)return urgent();
+  if(at>=qs.length){const gap=qs.findIndex(q=>A[q.k]===undefined);if(gap<0)return result();at=gap}
+  question(qs[at],at,qs.length);
+}
+// Each step is one entry in the browser history, so the phone's own Back button goes one question back.
+function move(i){at=i;history.pushState({at},'');show()}
+addEventListener('popstate',e=>{if(!$('bookview').hidden){closeBook();history.pushState({at},'');return}at=e.state&&typeof e.state.at==='number'?e.state.at:-1;show()});
+$('back').onclick=()=>history.back();
+
+// ---------- copy the note and book ----------
+async function copyNote(){
+  const n=$('note');if(!n)return false;
+  try{await navigator.clipboard.writeText(n.value);return true}catch(e){n.focus();n.setSelectionRange(0,n.value.length);try{return document.execCommand('copy')}catch(e2){return false}}
+}
+const say=ok=>$('bookmsg').innerHTML=(RECHECK_TYPE?`Choose <b>${RECHECK_TYPE}</b>. `:'')+(ok?'Note copied. Paste it into <b>Additional Notes</b> on the last step.':"Your phone didn't copy the note. Close this, hold your finger on the note and choose Copy.");
+async function book(){say(await copyNote());if(!$('bvf').src)$('bvf').src=BOOKING_URL;$('bookview').hidden=false;document.body.style.overflow='hidden';$('bvx').focus()}
+function closeBook(){$('bookview').hidden=true;document.body.style.overflow='';const b=$('copybook');if(b)b.focus()}
+$('bvx').onclick=closeBook;
+$('bvcopy').onclick=async()=>{const ok=await copyNote();say(ok);if(ok){$('bvcopy').textContent='Copied';setTimeout(()=>$('bvcopy').textContent='Copy note again',1500)}};
+history.replaceState({at:-1},'');show();
 </script>
 </body>
 </html>
