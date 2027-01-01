@@ -65,8 +65,8 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px;font-size:15px;color
 <div class="book" id="bookview" hidden role="dialog" aria-modal="true" aria-label="Book an eye test"><div><p id="bookmsg" role="status"></p><button type="button" id="bvcopy">Copy note again</button><button type="button" id="bvx">Close</button></div><iframe id="bvf" title="Book an eye test at MEGANE"></iframe></div>
 <script>
 const BOOKING_URL="https://app.ooptify.com/bookings?locationId=b9f726b2-f9c2-4943-9e5f-b4d93f5cbb07";
-// Which appointment type should a recheck choose, e.g. "Short Eye Test"? Left empty, nothing is suggested.
-const RECHECK_TYPE="";
+// Which appointment type should a recheck choose, exactly as ooptify lists it? Left empty, nothing is suggested.
+const RECHECK_TYPE="2. Short Eye Test";
 
 const $=i=>document.getElementById(i), app=$('app');
 let A={}, at=-1; // answers, and the step on screen (-1 = start)
@@ -133,13 +133,13 @@ function tips(){
 // A very short summary for the "Additional Notes" box of the booking: what's blurry comes first.
 function note(){
   const cap=x=>x?x.charAt(0).toUpperCase()+x.slice(1)+'.':'', pick=(k,m)=>m[A[k]]||'', list=(k,m)=>(A[k]||[]).map(x=>m[x]).join(', ');
-  const lens=A.lens==='multi'?'multifocal':A.lens==='unsure'?'new glasses':'single vision ('+pick('use',{every:'all day',far:'distance',computer:'computer',read:'reading'})+')';
+  const lens=A.lens==='multi'?'multifocal':A.lens==='unsure'?'lens type not known':'single vision ('+pick('use',{every:'all day',far:'distance',computer:'computer',read:'reading'})+')';
   const time=pick('time',{new:'under 1 week',mid:'1-2 weeks',old:'over 2 weeks'}), wear=pick('wear',{full:', worn full time',onoff:', worn on and off'});
   const at=m=>[['near','reading'],['comp','computer'],['dist','distance']].filter(([k])=>A[k]===m).map(x=>x[1]);
   const say=(a,w)=>a.length?a.join(' + ')+' '+w:'';
   const eye=pick('eye',{right:', right eye',left:', left eye',both:', both eyes'});
   const blur=[say(at('very'),'very blurry'),say(at('little'),'a little blurry')].filter(Boolean).join(', ');
-  return ['Recheck: '+lens+', '+time+wear+'.',cap(blur&&blur+eye),cap(say(at('clear'),'clear')),
+  return ['Recheck of new glasses. '+cap(lens+', '+time+wear),cap(blur&&blur+eye),cap(say(at('clear'),'clear')),
     cap(pick('help',{up:'better with chin up',down:'better with chin down',push:'better when I move the frame',point:'better when I turn my head',closer:'better closer',further:'better further away',no:'nothing helps'})),
     cap(list('feel',{headache:'headache/tired eyes',dizzy:'dizzy',tilt:'floors/lines look bent',sides:'blurry at sides',stairs:'stairs tricky',neck:'sore neck'})),
     cap(list('fit',{slide:'frame slides down',crooked:'frame crooked',pinch:'frame pinches'}))].filter(Boolean).join(' ');
@@ -175,7 +175,7 @@ function question(q,i,n){
     bs.forEach(x=>x.setAttribute('aria-checked',!!x.dataset.v&&c.has(x.dataset.v)));next.hidden=!c.size;
   });
 }
-const noteBlock=(title,text,line)=>`<div class="block"><h3>${title}</h3><p>${text}</p><textarea class="note" id="note" rows="4" aria-label="Note for your booking">${esc(note())}</textarea><button class="btn${line?' line':''}" type="button" id="copybook">Copy note and book</button><p class="fine">When you book, paste it into <b>Additional Notes</b> on the last step. Please bring your new pair and your old pair.</p></div>`;
+const noteBlock=(title,text,line)=>`<div class="block"><h3>${title}</h3><p>${text}</p><textarea class="note" id="note" rows="4" aria-label="Note for your booking">${esc(note())}</textarea><button class="btn${line?' line':''}" type="button" id="copybook">Copy note and book</button><p class="fine">${RECHECK_TYPE?`When you book, choose <b>${RECHECK_TYPE}</b> first, then paste the note`:"When you book, paste the note"} into <b>Additional Notes</b> on the last step. Please bring your new pair and your old pair.</p></div>`;
 const tipBlock=title=>{const t=tips();return t.length?`<div class="block"><h3>${title}</h3><ul class="tips">${t.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''};
 function result(){
   const r=outcome();let h;
@@ -217,6 +217,8 @@ $('back').onclick=()=>history.back();
 // ---------- copy the note and book ----------
 async function copyNote(){
   const n=$('note');if(!n)return false;
+  // iPhones treat text that starts like "word:" as a web address and paste it full of %20, so no colon may be copied.
+  const safe=n.value.replace(/\s*:\s*/g,' - ');if(safe!==n.value)n.value=safe;
   try{await navigator.clipboard.writeText(n.value);return true}catch(e){n.focus();n.setSelectionRange(0,n.value.length);try{return document.execCommand('copy')}catch(e2){return false}}
 }
 const say=ok=>$('bookmsg').innerHTML=(RECHECK_TYPE?`Choose <b>${RECHECK_TYPE}</b>. `:'')+(ok?'Note copied. Paste it into <b>Additional Notes</b> on the last step.':"Your phone didn't copy the note. Close this, hold your finger on the note and choose Copy.");
