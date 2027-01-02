@@ -47,6 +47,8 @@ h2{font:500 29px/1.18 var(--disp);text-wrap:balance}
 .block h3{font:500 22px/1.25 var(--disp);margin-bottom:6px}
 .date{display:block;font:500 23px/1.3 var(--disp);color:var(--vermilion);margin-top:16px;text-wrap:balance}
 .note{display:block;width:100%;margin-top:14px;background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:14px 16px;font:400 17px/1.5 var(--body);resize:none;overflow:hidden}
+.date-in{display:block;width:100%;min-width:0;min-height:64px;margin-top:24px;-webkit-appearance:none;appearance:none;background:var(--paper);border:2px solid var(--ink);border-radius:16px;padding:13px 18px;font:500 20px/1.3 var(--disp);color:var(--ink);text-align:left}
+.date-in::-webkit-date-and-time-value{text-align:left}
 .fine{font-size:15.5px;color:var(--soft);margin-top:12px}
 .restart{background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:14px 0;margin-top:22px}
 footer{border-top:1px solid var(--line);padding:18px 0 26px;font-size:15px;color:var(--soft)}
@@ -80,12 +82,19 @@ const has=(k,v)=>(A[k]||[]).includes(v);
 const newDesign=()=>A.lens==='single'&&['tilt','warp','size','dizzy'].some(v=>has('feel',v));
 const BLUR=[['clear','Clear'],['little','A little blurry'],['very','Very blurry']];
 
+// The pickup date they chose, and how many days ago that was (null if they can't remember).
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const pickup=()=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(A.pick||'');return m?new Date(+m[1],m[2]-1,+m[3]):null};
+const since=()=>{const p=pickup();if(!p)return null;const t=new Date();return Math.round((new Date(t.getFullYear(),t.getMonth(),t.getDate())-p)/864e5)};
+const timeOf=()=>{const n=since();return n===null?A.time:n<7?'new':n<14?'mid':'old'};
+
 // Every question, in order. `when` decides whether this customer is asked it.
 const Q=[
  {k:'urgent',t:'First, do you have any of these?',list:['Sudden loss of vision','New flashes of light, or lots of new floaters','Eye pain','Sudden double vision'],o:[['no','No, none of these'],['yes','Yes, I do']]},
  {k:'lens',t:'Which lenses do you have?',o:[['multi','Multifocal','Far at the top, near at the bottom'],['single','Single vision','One power in the whole lens'],['unsure',"I'm not sure"]]},
  {k:'use',t:'What do you wear them for?',when:()=>A.lens==='single',o:[['every','Everything, all day'],['far','Far away','Driving, TV'],['computer','Computer'],['read','Reading','Books, phone']]},
- {k:'time',t:'How long have you had them?',o:[['new','Less than a week'],['mid','1 to 2 weeks'],['old','More than 2 weeks']]},
+ {k:'pick',t:'When did you pick up your new glasses?',s:'Tap the box and choose the date.',date:true,o:[['dunno',"I can't remember"]]},
+ {k:'time',t:'About how long have you had them?',when:()=>A.pick==='dunno',o:[['new','Less than a week'],['mid','1 to 2 weeks'],['old','More than 2 weeks']]},
  {k:'wear',t:'How have you been wearing them?',when:allDay,o:[['full','All day, every day'],['onoff','On and off','I take them off, or go back to my old pair']]},
  {k:'dist',t:'How clear is far away?',s:'Look at the TV, a road sign or a face across the room, with your new glasses on.',when:()=>allDay()||A.use==='far',o:BLUR},
  {k:'comp',t:'How clear is the computer?',s:'Sit the way you normally do.',when:()=>allDay()||A.use==='computer',o:[...BLUR,['none',"I don't use one"]]},
@@ -104,7 +113,7 @@ function asked(){
     if(q.when&&!q.when()){delete A[q.k];return false}
     const ok=opts(q).map(o=>o[0]);
     if(q.multi&&A[q.k])A[q.k]=A[q.k].filter(v=>ok.includes(v));
-    else if(A[q.k]!==undefined&&!ok.includes(A[q.k]))delete A[q.k];
+    else if(A[q.k]!==undefined&&!ok.includes(A[q.k])&&!(q.date&&pickup()&&since()>=0))delete A[q.k];
     return true;
   });
 }
@@ -113,12 +122,15 @@ function asked(){
 const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'})};
 function outcome(){
   const very=['dist','comp','near'].some(k=>A[k]==='very'), one=anyBlur()&&(A.eye==='right'||A.eye==='left');
-  const fit=(A.fit||[]).length>0||A.help==='push', settled=allDay()?A.time==='old'&&A.wear==='full':A.time!=='new';
+  const fit=(A.fit||[]).length>0||A.help==='push', settled=allDay()?timeOf()==='old'&&A.wear==='full':timeOf()!=='new';
   if(!anyBlur()&&!(A.feel||[]).length&&!fit)return{type:'good'};
   if(very||one||has('feel','ghost'))return{type:'book',fit,early:!settled}; // more than settling in: don't make them wait
   if(fit)return{type:'fit',settled};
   if(settled)return{type:'book',fit};
-  return{type:'wait',days:allDay()&&(A.time==='new'||A.wear==='onoff')?14:7};
+  // Count from the day they picked them up. If they've been wearing them on and off, the two weeks start today.
+  const n=since();
+  if(n!==null&&!(allDay()&&A.wear==='onoff'))return{type:'wait',full:true,days:(allDay()?14:7)-n};
+  return{type:'wait',days:allDay()&&(timeOf()==='new'||A.wear==='onoff')?14:7};
 }
 function tips(){
   const m=A.lens==='multi',t=[],add=(c,x)=>{if(c)t.push(x)};
@@ -130,7 +142,7 @@ function tips(){
   add(m&&has('feel','stairs'),'On stairs, tuck your chin down and look through the top of the lens. Hold the handrail.');
   add(A.use==='read'&&blurOf('near'),"Hold the page about 40 cm away, in good light. Far away will look blurry through reading glasses, and that's normal.");
   add(A.use==='every'&&A.dist==='clear'&&(blurOf('comp')||blurOf('near')),'Glasses made for far away can make close things blurry, especially from your 40s. Tell us if you need to read or use a screen with them.');
-  add(has('feel','headache')&&allDay()&&!(A.time==='old'&&A.wear==='full'),'Going back to your old pair makes it take longer. If your eyes get tired, take a short break, then put the new pair back on.');
+  add(has('feel','headache')&&allDay()&&!(timeOf()==='old'&&A.wear==='full'),'Going back to your old pair makes it take longer. If your eyes get tired, take a short break, then put the new pair back on.');
   add(anyBlur(),'Clean both sides of the lenses with lens spray and a soft cloth, then check again.');
   return t.slice(0,4);
 }
@@ -138,7 +150,7 @@ function tips(){
 function note(){
   const cap=x=>x?x.charAt(0).toUpperCase()+x.slice(1)+'.':'', pick=(k,m)=>m[A[k]]||'', list=(k,m)=>(A[k]||[]).map(x=>m[x]).join(', ');
   const lens=A.lens==='multi'?'multifocal':A.lens==='unsure'?'lens type not known':'single vision ('+pick('use',{every:'all day',far:'distance',computer:'computer',read:'reading'})+')';
-  const time=pick('time',{new:'under 1 week',mid:'1-2 weeks',old:'over 2 weeks'}), wear=pick('wear',{full:', worn full time',onoff:', worn on and off'});
+  const p=pickup(), time=p?'picked up '+p.toLocaleDateString('en-AU',{day:'numeric',month:'long',...(since()>300?{year:'numeric'}:{})}):pick('time',{new:'under 1 week',mid:'1-2 weeks',old:'over 2 weeks'}), wear=pick('wear',{full:', worn full time',onoff:', worn on and off'});
   const at=m=>[['near','reading'],['comp','computer'],['dist','distance']].filter(([k])=>A[k]===m).map(x=>x[1]);
   const say=(a,w)=>a.length?a.join(' + ')+' '+w:'';
   const eye=pick('eye',{right:', right eye',left:', left eye',both:', both eyes'});
@@ -170,6 +182,14 @@ function question(q,i,n){
   const items=(m?[...os,['',q.none]]:os).map(([v,l,s])=>`<button type="button" class="opt" data-v="${v}" ${m?`role="checkbox" aria-checked="${v?has(q.k,v):!!cur&&!cur.length}"`:`aria-pressed="${cur===v}"`}>${m?'<span class="box" aria-hidden="true"></span>':''}<span>${esc(l)}${s?`<small>${esc(s)}</small>`:''}</span></button>`).join('');
   paint(`<h2>${esc(q.t)}</h2>${q.s?`<p class="sub">${esc(q.s)}</p>`:''}${q.list?`<ul class="signs">${q.list.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<div class="opts" role="group" aria-label="${esc(q.t)}">${items}</div>${m?'<button class="btn" type="button" id="next" hidden>Continue</button>':''}`,Math.round((i+1)/(n+1)*100));
   const bs=[...app.querySelectorAll('.opt')], next=$('next');
+  if(q.date){
+    const d=document.createElement('input'), b=document.createElement('button'), last=saved();
+    d.type='date';d.id='pickdate';d.className='date-in';d.max=ymd(new Date());d.setAttribute('aria-label',q.t);d.value=pickup()?cur:(last&&last.pick)||'';
+    b.type='button';b.className='btn';b.id='datego';b.textContent='Continue';
+    const ok=()=>{const was=A.pick;A.pick=d.value;const good=!!pickup()&&since()>=0;A.pick=was;b.hidden=!good};
+    d.oninput=d.onchange=ok;b.onclick=()=>{A.pick=d.value;move(at+1)};
+    app.querySelector('.opts').before(d,b);ok();
+  }
   if(m){next.hidden=!(cur&&cur.length);next.onclick=()=>move(at+1)}
   bs.forEach(b=>b.onclick=()=>{
     const v=b.dataset.v;
@@ -189,10 +209,10 @@ function result(){
   if(r.type!=='wait')save(null);
   if(r.type==='good')h=`<h2>That all sounds good.</h2><p class="sub">You can see clearly and they fit well. If something still bothers you, drop in or call us on <a href="tel:+61385222288">(03) 8522 2288</a>.</p>`;
   else if(r.type==='wait'){
-    const until=addDays(r.days);save({until});
+    const until=addDays(r.days);save({until,pick:pickup()?A.pick:undefined});
     h=allDay()
-      ?`<h2>Give them ${r.days===14?'two full weeks':'one more week'} first.</h2><p class="sub">${A.wear==='onoff'?'Taking them on and off makes it harder to get used to them. ':''}Most people settle in within two weeks of wearing them all day, every day.</p><p class="date">Wear them full time until ${until}</p>`
-      :`<h2>Give them one more week first.</h2><p class="sub">Use them every time you ${{far:'need to see far away',computer:'use the computer',read:'read'}[A.use]}, instead of your old pair.</p><p class="date">Keep going until ${until}</p>`;
+      ?`<h2>Give them ${r.full||r.days===14?'two full weeks':'one more week'} first.</h2><p class="sub">${A.wear==='onoff'?'Taking them on and off makes it harder to get used to them. ':''}Most people settle in within two weeks of wearing them all day, every day.</p><p class="date">Wear them full time until ${until}</p>`
+      :`<h2>Give them ${r.full?'a full':'one more'} week first.</h2><p class="sub">Use them every time you ${{far:'need to see far away',computer:'use the computer',read:'read'}[A.use]}, instead of your old pair.</p><p class="date">Keep going until ${until}</p>`;
     h+=designBlock()+tipBlock('Try this')+noteBlock('Still not right after that?',"Scan the card again, or book now for a day after that. We've written a note for you.",true);
   }else if(r.type==='fit')
     h=`<h2>They probably just need adjusting.</h2><p class="sub">A few millimetres can change how well you see${A.lens==='multi'?', especially with multifocals':''}. Drop in any time we're open. It's free and you don't need an appointment.</p><p class="sub">Please don't bend the frame yourself.</p>`
