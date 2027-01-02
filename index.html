@@ -228,12 +228,11 @@
   }
 
   /* Japanese name + how to say it, under the big MEGANE */
-  .hero-say{display:flex;align-items:flex-end;gap:20px;margin:2px 0 22px;color:var(--ink);}
-  .hero-say ruby{font-family:'Shippori Mincho',serif;font-weight:600;font-size:40px;line-height:1.1;letter-spacing:.06em;white-space:nowrap;}
-  .hero-say rt{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:400;font-size:13px;letter-spacing:.2em;color:var(--ink-soft);}
+  .hero-say{display:flex;align-items:center;gap:20px;margin:2px 0 22px;color:var(--ink);}
+  .hero-say .jp{font-family:'Shippori Mincho',serif;font-weight:600;font-size:40px;line-height:1.1;letter-spacing:.06em;white-space:nowrap;}
   .hero-say .say{border-left:1px solid var(--line);padding-left:20px;font-size:16px;line-height:1.55;color:var(--ink-soft);}
   .hero-say .say b{font-weight:500;color:var(--ink);letter-spacing:.04em;}
-  @media(max-width:640px){.hero-say{gap:16px;}.hero-say ruby{font-size:34px;}.hero-say .say{padding-left:16px;font-size:15px;}}
+  @media(max-width:640px){.hero-say{gap:16px;}.hero-say .jp{font-size:34px;}.hero-say .say{padding-left:16px;font-size:15px;}}
 
   /* ---------- split hero: text panel + owner's image ---------- */
   .hero-split{display:grid;grid-template-columns:minmax(0,50%) 1fr;min-height:min(82vh,800px);border-bottom:1px solid var(--line);}
@@ -988,7 +987,7 @@
     <div class="hero-left">
       <p class="eyebrow">日本製 · Made in Japan</p>
       <h1>MEGANE</h1>
-      <p class="hero-say"><ruby lang="ja">眼鏡<rp>(</rp><rt>めがね</rt><rp>)</rp></ruby><span class="say">Say it <b>MEH-gah-neh</b><br>Japanese for “glasses”</span></p>
+      <p class="hero-say"><span class="jp" lang="ja">めがね</span><span class="say">Say it <b>meh-gah-neh</b><br>Japanese for “glasses”</span></p>
       <p class="hero-sub">Japanese Eyewear <span class="dot" aria-hidden="true"></span> Australia</p>
       <p class="hero-lede">
         Independent frames from Japan's small workshops — hand-finished in Sabae,
