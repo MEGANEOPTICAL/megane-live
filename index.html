@@ -227,12 +227,14 @@
     text-transform:uppercase;color:var(--ink-soft);margin-top:14px;
   }
 
-  /* Japanese name + how to say it, under the big MEGANE */
-  .hero-say{display:flex;align-items:center;gap:20px;margin:2px 0 22px;color:var(--ink);}
-  .hero-say .jp{font-family:'Shippori Mincho',serif;font-weight:600;font-size:40px;line-height:1.1;letter-spacing:.06em;white-space:nowrap;}
-  .hero-say .say{border-left:1px solid var(--line);padding-left:20px;font-size:16px;line-height:1.55;color:var(--ink-soft);}
-  .hero-say .say b{font-weight:500;color:var(--ink);letter-spacing:.04em;}
-  @media(max-width:640px){.hero-say{gap:16px;}.hero-say .jp{font-size:34px;}.hero-say .say{padding-left:16px;font-size:15px;}}
+  /* めがね sits under ME / GA / NE, with how to say it on the next line */
+  .hero-left h1.hero-name{white-space:nowrap;margin-bottom:14px;}
+  .hero-name span{display:inline-block;position:relative;text-indent:0;padding-bottom:.56em;}
+  .hero-name span::after{content:attr(data-k);position:absolute;left:0;right:.44em;bottom:0;text-align:center;
+    font-family:'Shippori Mincho',serif;font-weight:600;font-size:.38em;line-height:1;letter-spacing:0;}
+  .hero-say{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 18px;margin:0 0 24px;text-indent:0;font-size:16px;line-height:1.55;color:var(--ink-soft);}
+  .hero-say b{font-weight:500;font-size:19px;letter-spacing:.06em;color:var(--ink);white-space:nowrap;}
+  @media(max-width:640px){.hero-say{gap:2px 12px;font-size:15px;}.hero-say b{font-size:17px;letter-spacing:.04em;}}
 
   /* ---------- split hero: text panel + owner's image ---------- */
   .hero-split{display:grid;grid-template-columns:minmax(0,50%) 1fr;min-height:min(82vh,800px);border-bottom:1px solid var(--line);}
@@ -986,8 +988,8 @@
   <div class="hero-split">
     <div class="hero-left">
       <p class="eyebrow">日本製 · Made in Japan</p>
-      <h1>MEGANE</h1>
-      <p class="hero-say"><span class="jp" lang="ja">めがね</span><span class="say">Say it <b>meh-gah-neh</b><br>Japanese for “glasses”</span></p>
+      <h1 class="hero-name" aria-label="MEGANE"><span data-k="め">ME</span><span data-k="が">GA</span><span data-k="ね">NE</span></h1>
+      <p class="hero-say"><b>/ meh - gah - neh /</b> <span>Japanese for “glasses”</span></p>
       <p class="hero-sub">Japanese Eyewear <span class="dot" aria-hidden="true"></span> Australia</p>
       <p class="hero-lede">
         Independent frames from Japan's small workshops — hand-finished in Sabae,
