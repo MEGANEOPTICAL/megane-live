@@ -76,6 +76,8 @@ const blurOf=k=>A[k]==='little'||A[k]==='very';
 const anyBlur=()=>['dist','comp','near'].some(blurOf);
 const allDay=()=>A.lens!=='single'||A.use==='every'; // glasses meant to be worn all day
 const has=(k,v)=>(A[k]||[]).includes(v);
+// Single vision only: the feelings people get when they move from rounder (spherical) lenses to flatter (aspheric) ones.
+const newDesign=()=>A.lens==='single'&&['tilt','warp','size','dizzy'].some(v=>has('feel',v));
 const BLUR=[['clear','Clear'],['little','A little blurry'],['very','Very blurry']];
 
 // Every question, in order. `when` decides whether this customer is asked it.
@@ -92,7 +94,7 @@ const Q=[
  {k:'help',t:'Does anything make it clearer?',s:'Try each one now.',when:anyBlur,o:()=>A.lens==='multi'
    ?[['up','Lifting my chin'],['down','Lowering my chin'],['push','Moving the glasses up or down'],['point','Turning my head to face it'],['no','Nothing helps']]
    :[['push','Moving the glasses up or down'],['closer','Moving closer'],['further','Moving further away'],['no','Nothing helps']]},
- {k:'feel',t:'Have you noticed any of these?',s:'Choose all that apply.',multi:true,none:'None of these',o:()=>[['headache','Headache or tired eyes'],['dizzy','Dizzy or off balance'],['tilt','Floors or straight lines look bent'],...(A.lens==='multi'?[['sides','Blurry at the sides'],['stairs','Stairs are tricky'],['neck','Sore neck']]:[])]},
+ {k:'feel',t:'Have you noticed any of these?',s:'Choose all that apply.',multi:true,none:'None of these',o:()=>[['headache','Headache or tired eyes'],['dizzy','Dizzy or off balance'],['tilt','Floors or straight lines look bent'],...(A.lens==='multi'?[['sides','Blurry at the sides'],['stairs','Stairs are tricky'],['neck','Sore neck']]:[]),...(A.lens==='single'?[['warp','Things at the sides look stretched or warped'],['size','Things look bigger or smaller than before'],['ghost','Double or shadowy, even straight ahead']]:[])]},
  {k:'fit',t:'How do they sit on your face?',s:'Look in a mirror. Choose all that apply.',multi:true,none:'Straight and comfortable',o:[['slide','They slide down'],['crooked','They look crooked'],['pinch','They pinch or hurt']]}
 ];
 const opts=q=>typeof q.o==='function'?q.o():q.o;
@@ -113,14 +115,14 @@ function outcome(){
   const very=['dist','comp','near'].some(k=>A[k]==='very'), one=anyBlur()&&(A.eye==='right'||A.eye==='left');
   const fit=(A.fit||[]).length>0||A.help==='push', settled=allDay()?A.time==='old'&&A.wear==='full':A.time!=='new';
   if(!anyBlur()&&!(A.feel||[]).length&&!fit)return{type:'good'};
-  if(very||one)return{type:'book',fit,early:!settled}; // more than settling in: don't make them wait
+  if(very||one||has('feel','ghost'))return{type:'book',fit,early:!settled}; // more than settling in: don't make them wait
   if(fit)return{type:'fit',settled};
   if(settled)return{type:'book',fit};
   return{type:'wait',days:allDay()&&(A.time==='new'||A.wear==='onoff')?14:7};
 }
 function tips(){
   const m=A.lens==='multi',t=[],add=(c,x)=>{if(c)t.push(x)};
-  add(has('feel','dizzy')||has('feel','tilt'),"Take care on stairs, and don't drive until you feel steady and can see clearly.");
+  add(has('feel','dizzy')||has('feel','tilt')||has('feel','warp'),"Take care on stairs, and don't drive until you feel steady and can see clearly.");
   add(m&&blurOf('near'),'To read, keep your head still and drop your eyes to the bottom of the lens. Hold the page about 40 cm away.');
   add(m&&blurOf('dist'),'For far away, lower your chin a little so you look through the top of the lens.');
   add(m&&(blurOf('comp')||has('feel','neck')),"At the computer, lower the screen or raise your chair, so you don't have to lift your chin.");
@@ -143,7 +145,8 @@ function note(){
   const blur=[say(at('very'),'very blurry'),say(at('little'),'a little blurry')].filter(Boolean).join(', ');
   return ['Recheck of new glasses. '+cap(lens+', '+time+wear),cap(blur&&blur+eye),cap(say(at('clear'),'clear')),
     cap(pick('help',{up:'better with chin up',down:'better with chin down',push:'better when I move the frame',point:'better when I turn my head',closer:'better closer',further:'better further away',no:'nothing helps'})),
-    cap(list('feel',{headache:'headache/tired eyes',dizzy:'dizzy',tilt:'floors/lines look bent',sides:'blurry at sides',stairs:'stairs tricky',neck:'sore neck'})),
+    cap(list('feel',{headache:'headache/tired eyes',dizzy:'dizzy',tilt:'floors/lines look bent',sides:'blurry at sides',stairs:'stairs tricky',neck:'sore neck',warp:'sides look warped',size:'things look bigger/smaller',ghost:'double/shadowy straight ahead'})),
+    newDesign()?'Please check if my old lenses were spherical and these are aspheric.':'',
     cap(list('fit',{slide:'frame slides down',crooked:'frame crooked',pinch:'frame pinches'}))].filter(Boolean).join(' ');
 }
 
@@ -179,6 +182,8 @@ function question(q,i,n){
 }
 const noteBlock=(title,text,line)=>`<div class="block"><h3>${title}</h3><p>${text}</p><textarea class="note" id="note" rows="4" aria-label="Note for your booking">${esc(note())}</textarea><button class="btn${line?' line':''}" type="button" id="copybook">Copy note and book</button><p class="fine">${RECHECK_TYPE?`When you book, choose <b>${RECHECK_TYPE}</b> first, then paste the note`:"When you book, paste the note"} into <b>Additional Notes</b> on the last step. Please bring your new pair and your old pair.</p></div>`;
 const tipBlock=title=>{const t=tips();return t.length?`<div class="block"><h3>${title}</h3><ul class="tips">${t.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''};
+// Shown while they're still settling in. We can't know what they wore before, so it says "may".
+const designBlock=()=>newDesign()?`<div class="block"><h3>Why it can feel strange</h3><p>Your new lenses may be a flatter, thinner design called aspheric. If your old lenses were rounder, things can look a different size or shape at first, mostly at the sides. This is common, and it usually fades as your eyes get used to them.</p><ul class="tips"><li>Start at home. Walk around in them before you go out.</li><li>Turn your head to look at things beside you, not just your eyes.</li><li>Don't swap back to your old pair. It makes it take longer.</li></ul></div>`:'';
 function result(){
   const r=outcome();let h;
   if(r.type!=='wait')save(null);
@@ -188,10 +193,10 @@ function result(){
     h=allDay()
       ?`<h2>Give them ${r.days===14?'two full weeks':'one more week'} first.</h2><p class="sub">${A.wear==='onoff'?'Taking them on and off makes it harder to get used to them. ':''}Most people settle in within two weeks of wearing them all day, every day.</p><p class="date">Wear them full time until ${until}</p>`
       :`<h2>Give them one more week first.</h2><p class="sub">Use them every time you ${{far:'need to see far away',computer:'use the computer',read:'read'}[A.use]}, instead of your old pair.</p><p class="date">Keep going until ${until}</p>`;
-    h+=tipBlock('Try this')+noteBlock('Still not right after that?',"Scan the card again, or book now for a day after that. We've written a note for you.",true);
+    h+=designBlock()+tipBlock('Try this')+noteBlock('Still not right after that?',"Scan the card again, or book now for a day after that. We've written a note for you.",true);
   }else if(r.type==='fit')
     h=`<h2>They probably just need adjusting.</h2><p class="sub">A few millimetres can change how well you see${A.lens==='multi'?', especially with multifocals':''}. Drop in any time we're open. It's free and you don't need an appointment.</p><p class="sub">Please don't bend the frame yourself.</p>`
-      +tipBlock('Until then')+(r.settled?'':`<div class="block"><h3>Then give them time</h3><p>Once they're adjusted, wear them ${allDay()?'all day, every day, for two weeks':'every time you need them for a week'}.</p></div>`)
+      +tipBlock('Until then')+(r.settled?'':`<div class="block"><h3>Then give them time</h3><p>Once they're adjusted, wear them ${allDay()?'all day, every day, for two weeks':'every time you need them for a week'}.</p></div>`+designBlock())
       +noteBlock('Already had them adjusted?',"Book another eye test. We've written a note for you.",true);
   else h=`<h2>Let's check them for you.</h2><p class="sub">${r.early?"That's more than we'd expect from settling in, so don't wait. ":"You've given them enough time, so let's find out why. "}We'll check your eyes and your new glasses${r.fit?', and adjust the fit':''}.</p>`
       +noteBlock('Your note is ready',"It tells us what's wrong before you arrive. Change it if you like.")+tipBlock('Until then');
